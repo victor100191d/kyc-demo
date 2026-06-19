@@ -1,0 +1,701 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--f:'Inter',sans-serif;--m:'JetBrains Mono',monospace;
+--teal:#0D9488;--tealL:#CCFBF1;--tealD:#0F766E;
+--ind:#4F46E5;--indL:#EEF2FF;--indD:#3730A3;
+--amb:#D97706;--ambL:#FEF3C7;
+--red:#DC2626;--redL:#FEE2E2;
+--grn:#16A34A;--grnL:#DCFCE7;
+--sl:#475569;--slL:#F1F5F9;--sl50:#F8FAFC;
+--bd:#E2E8F0;--tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+}
+body{font-family:var(--f);font-size:14px;color:var(--tx);background:var(--sl50);line-height:1.5}
+.app{display:flex;height:100vh;min-height:680px;overflow:hidden}
+.sidebar{width:220px;flex-shrink:0;background:#0F172A;display:flex;flex-direction:column}
+.logo-area{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;background:var(--teal);border-radius:8px;margin-bottom:9px}
+.logo-badge i{font-size:15px;color:#fff}
+.logo-name{font-size:14px;font-weight:600;color:#fff;letter-spacing:-.2px}
+.logo-sub{font-size:10px;color:#64748B;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+nav{flex:1;padding:10px 8px;overflow-y:auto}
+.ng{font-size:10px;font-weight:600;color:#64748B;letter-spacing:.08em;text-transform:uppercase;padding:12px 8px 4px}
+.ng:first-child{padding-top:2px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;color:#94A3B8;border:none;background:none;width:100%;text-align:left;font-family:var(--f);font-weight:400;transition:background .1s,color .1s}
+.ni i{font-size:16px;flex-shrink:0;width:17px}
+.ni:hover{background:rgba(255,255,255,.05);color:#CBD5E1}
+.ni.on{background:rgba(13,148,136,.18);color:#2DD4BF;font-weight:500}
+.ni.on i{color:#2DD4BF}
+.ndot{margin-left:auto;width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.sfooter{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:9px}
+.ava{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0D9488,#4F46E5);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.aname{font-size:12px;font-weight:500;color:#E2E8F0}
+.arole{font-size:10px;color:#64748B}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topbar{display:flex;align-items:center;gap:10px;padding:0 20px;height:54px;background:#fff;border-bottom:1px solid var(--bd);flex-shrink:0}
+.ptitle{font-size:15px;font-weight:600;color:var(--tx);letter-spacing:-.3px;flex:1}
+.tbr{display:flex;align-items:center;gap:8px}
+.ibtn{width:32px;height:32px;border-radius:7px;border:1px solid var(--bd);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);font-size:15px;position:relative}
+.ibtn:hover{background:var(--slL)}
+.ndot2{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;font-size:12px;font-family:var(--f);font-weight:500;cursor:pointer;border:1px solid var(--bd);background:#fff;color:var(--tx);white-space:nowrap;transition:all .12s}
+.btn:hover{background:var(--slL)}
+.btn-t{background:var(--teal);color:#fff;border-color:var(--teal)}.btn-t:hover{background:var(--tealD)}
+.btn-i{background:var(--ind);color:#fff;border-color:var(--ind)}.btn-i:hover{background:var(--indD)}
+.btn-sm{padding:4px 8px;font-size:11px;border-radius:5px}
+.btn-gh{border:none;background:none;color:var(--tx2)}.btn-gh:hover{background:var(--slL);color:var(--tx)}
+.content{flex:1;overflow-y:auto;padding:18px 20px}
+.sec{display:none}.sec.on{display:block}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.cp{padding:14px 16px}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--bd)}
+.ct{font-size:13px;font-weight:600;color:var(--tx)}
+.cs{font-size:11px;color:var(--tx3);margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:13px 15px;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.s-t::before{background:var(--teal)}.s-i::before{background:var(--ind)}.s-a::before{background:var(--amb)}.s-r::before{background:var(--red)}
+.sic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:9px}
+.s-t .sic{background:var(--tealL);color:var(--tealD)}.s-i .sic{background:var(--indL);color:var(--indD)}.s-a .sic{background:var(--ambL);color:var(--amb)}.s-r .sic{background:var(--redL);color:var(--red)}
+.sv{font-size:22px;font-weight:600;letter-spacing:-.5px;color:var(--tx);line-height:1}
+.sl2{font-size:11px;color:var(--tx2);margin-top:3px;font-weight:500}
+.sd{font-size:11px;margin-top:4px;display:flex;align-items:center;gap:3px;font-weight:500}
+.up{color:var(--grn)}.dn{color:var(--red)}.neu{color:var(--tx3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 12px;font-size:10px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--bd);background:#FAFAFA;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#F8FAFC}
+.tw{overflow-x:auto}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.bdg i{font-size:10px}
+.bg{background:var(--grnL);color:#15803D}.ba{background:var(--ambL);color:#B45309}.br{background:var(--redL);color:#B91C1C}.bb{background:var(--indL);color:var(--indD)}.bt{background:var(--tealL);color:var(--tealD)}.bs{background:var(--slL);color:var(--sl)}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.fg label{font-size:11px;font-weight:600;color:var(--tx2);letter-spacing:.02em}
+.fg input,.fg select,.fg textarea{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:7px;font-size:13px;font-family:var(--f);color:var(--tx);background:#fff}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.hint{font-size:10px;color:var(--tx3);margin-top:2px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.steps{display:flex;align-items:flex-start;margin-bottom:18px;position:relative}
+.steps::before{content:'';position:absolute;top:12px;left:12px;right:12px;height:1.5px;background:var(--bd);z-index:0}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1}
+.sc{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:2px solid var(--bd);background:#fff;color:var(--tx3);transition:all .2s}
+.step.done .sc{background:var(--teal);border-color:var(--teal);color:#fff}
+.step.cur .sc{background:#fff;border-color:var(--ind);color:var(--ind);box-shadow:0 0 0 3px var(--indL)}
+.slb{font-size:9px;font-weight:600;color:var(--tx3);text-align:center;max-width:60px;text-transform:uppercase;letter-spacing:.04em}
+.step.done .slb{color:var(--tealD)}.step.cur .slb{color:var(--ind)}
+.kp{display:none}.kp.on{display:block}
+.uz{border:1.5px dashed #CBD5E1;border-radius:10px;padding:22px 16px;text-align:center;cursor:pointer;background:var(--sl50);transition:all .15s}
+.uz:hover{border-color:var(--teal);background:var(--tealL)}
+.uz i{font-size:28px;color:var(--tx3);display:block;margin-bottom:6px}
+.uz.done{border-color:var(--grn);background:var(--grnL)}
+.uz.done i{color:var(--grn)}
+.pbar-w{height:5px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:7px}
+.pbar{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .08s}
+.cki{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:12px}
+.cki:last-child{border-bottom:none}
+.cil{display:flex;align-items:center;gap:8px}
+.cic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.mo{flex:1;border:1.5px solid var(--bd);border-radius:8px;padding:12px 13px;cursor:pointer;transition:all .15s}
+.mo:hover{border-color:#CBD5E1;background:var(--sl50)}
+.mo.sel{border-color:var(--ind);background:var(--indL)}
+.mot{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.mos{font-size:11px;color:var(--tx2)}
+.mo.sel .mot{color:var(--indD)}.mo.sel .mos{color:var(--ind)}
+.bc{display:flex;align-items:flex-end;gap:5px;height:95px}
+.bcc{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bcb{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:height .3s}
+.bcb:hover{opacity:.75;cursor:default}
+.bcl{font-size:9px;color:var(--tx3);font-weight:500}
+.bcv{font-size:9px;color:var(--tx3)}
+.hb{margin-bottom:8px}
+.hbl{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);margin-bottom:3px;font-weight:500}
+.hbt{height:6px;background:var(--slL);border-radius:99px;overflow:hidden}
+.hbf{height:100%;border-radius:99px;transition:width .4s}
+.dl{display:flex;flex-direction:column;gap:7px}
+.dli{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:8px}
+.dld{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dln{flex:1;color:var(--tx2);font-weight:500}
+.dlp{font-weight:600;color:var(--tx)}
+.le{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start}
+.le:last-child{border-bottom:none}
+.lt{font-size:10px;color:var(--tx3);font-family:var(--m);min-width:66px;padding-top:2px;flex-shrink:0}
+.lic{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.lev{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.ldt{font-size:11px;color:var(--tx2);line-height:1.4}
+.lrf{font-family:var(--m);font-size:10px;background:var(--slL);padding:1px 5px;border-radius:3px;color:var(--sl);display:inline-block;margin-top:2px}
+.fb{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.fb input,.fb select{padding:6px 9px;border-radius:7px;border:1px solid var(--bd);font-size:12px;font-family:var(--f);color:var(--tx);background:#fff}
+.fb input:focus,.fb select:focus{outline:none;border-color:var(--teal)}
+.sp{flex:1}
+.pills{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.pill{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:500;border:1px solid var(--bd);cursor:pointer;color:var(--tx2);background:#fff;font-family:var(--f);transition:all .12s}
+.pill:hover{background:var(--slL)}
+.pill.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.date-range{display:none;align-items:center;gap:6px;margin-left:4px}
+.date-range.on{display:flex}
+.date-range input[type=date]{padding:4px 8px;border-radius:6px;border:1px solid var(--bd);font-size:12px;font-family:var(--f);color:var(--tx);background:#fff}
+.date-range input[type=date]:focus{outline:none;border-color:var(--teal)}
+.ir{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12px}
+.ir:last-child{border-bottom:none}
+.ik{color:var(--tx2);font-weight:500;min-width:130px;flex-shrink:0}
+.tr2{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:12px}
+.tr2:last-child{border-bottom:none}
+.tog{width:34px;height:19px;border-radius:99px;background:#CBD5E1;border:none;cursor:pointer;position:relative;flex-shrink:0;transition:background .15s}
+.tog.on{background:var(--teal)}
+.tog::after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.tog.on::after{left:18px}
+.ckgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ckg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx);padding:8px 10px;border:1px solid var(--bd);border-radius:7px;cursor:pointer}
+.ckg input{accent-color:var(--teal);width:13px;height:13px}
+.ckg:hover{background:var(--sl50)}
+.kr{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #F1F5F9;font-size:12px}
+.kr:last-child{border-bottom:none}
+.km{font-family:var(--m);font-size:11px;background:var(--slL);padding:3px 8px;border-radius:5px;color:var(--sl);flex:1}
+.toast{display:none;align-items:center;gap:8px;padding:9px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;font-size:12px;color:#15803D;font-weight:500;margin-top:11px}
+.toast.on{display:flex}
+.sll{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+.sll:first-child{margin-top:0}
+.empty-row{text-align:center;color:var(--tx3);font-style:italic;font-size:12px}
+</style>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="logo-area">
+    <div class="logo-badge"><i class="ti ti-shield-check"></i></div>
+    <div class="logo-name">eKYC Platform</div>
+    <div class="logo-sub">Admin Console</div>
+  </div>
+  <nav>
+    <div class="ng">Overview</div>
+    <button class="ni on" onclick="nav('dashboard',this)"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+    <div class="ng">Enterprise</div>
+    <button class="ni" onclick="nav('enterprises',this)"><i class="ti ti-building-community"></i>Enterprises</button>
+    <button class="ni" onclick="nav('new-ent',this)"><i class="ti ti-circle-plus"></i>Create enterprise</button>
+    <div class="ng">Verification</div>
+    <button class="ni" onclick="nav('kyc-list',this)"><i class="ti ti-id-badge-2"></i>KYC requests<span class="ndot" id="pending-count">9</span></button>
+    <button class="ni" onclick="nav('kyc-flow',this)"><i class="ti ti-checklist"></i>New KYC</button>
+    <div class="ng">Analytics</div>
+    <button class="ni" onclick="nav('reports',this)"><i class="ti ti-chart-bar"></i>Reports</button>
+    <button class="ni" onclick="nav('audit',this)"><i class="ti ti-file-description"></i>Audit logs</button>
+    <div class="ng">System</div>
+    <button class="ni" onclick="nav('settings',this)"><i class="ti ti-adjustments-horizontal"></i>Settings</button>
+    <button class="ni" onclick="nav('api-keys',this)"><i class="ti ti-api"></i>API keys</button>
+  </nav>
+  <div class="sfooter">
+    <div class="ava">AD</div>
+    <div><div class="aname">Admin User</div><div class="arole">Platform Administrator</div></div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="ptitle" id="ptitle">Dashboard</div>
+    <div class="tbr">
+      <div class="ibtn"><i class="ti ti-search"></i></div>
+      <div class="ibtn"><i class="ti ti-bell"></i><span class="ndot2"></span></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+  <!-- DASHBOARD -->
+  <div class="sec on" id="s-dashboard">
+    <div class="stats">
+      <div class="stat s-t"><div class="sic"><i class="ti ti-id-badge-2"></i></div><div class="sv">18,341</div><div class="sl2">Total KYC requests</div><div class="sd up"><i class="ti ti-trending-up"></i>+14% this month</div></div>
+      <div class="stat s-i"><div class="sic"><i class="ti ti-circle-check"></i></div><div class="sv">16,209</div><div class="sl2">Approved</div><div class="sd up"><i class="ti ti-trending-up"></i>88.4% approval rate</div></div>
+      <div class="stat s-a"><div class="sic"><i class="ti ti-clock"></i></div><div class="sv">287</div><div class="sl2">Pending review</div><div class="sd dn"><i class="ti ti-trending-up"></i>+31 since yesterday</div></div>
+      <div class="stat s-r"><div class="sic"><i class="ti ti-building"></i></div><div class="sv">53</div><div class="sl2">Active enterprises</div><div class="sd up"><i class="ti ti-trending-up"></i>+5 new this week</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ct">KYC volume — last 7 days</div><div class="cs">Daily verification requests</div></div></div>
+        <div class="cp" style="padding-top:10px"><div class="bc" id="vchart"></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ct">Verification outcomes</div><div class="cs">Current period</div></div></div>
+        <div class="cp" style="display:flex;align-items:center;gap:18px;padding-top:10px">
+          <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0">
+            <circle cx="45" cy="45" r="34" fill="none" stroke="#F1F5F9" stroke-width="13"/>
+            <circle cx="45" cy="45" r="34" fill="none" stroke="#0D9488" stroke-width="13" stroke-dasharray="188 214" stroke-dashoffset="53"/>
+            <circle cx="45" cy="45" r="34" fill="none" stroke="#D97706" stroke-width="13" stroke-dasharray="22 214" stroke-dashoffset="-135"/>
+            <circle cx="45" cy="45" r="34" fill="none" stroke="#DC2626" stroke-width="13" stroke-dasharray="10 214" stroke-dashoffset="-157"/>
+            <text x="45" y="41" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A" font-family="Inter">88%</text>
+            <text x="45" y="53" text-anchor="middle" font-size="8" fill="#94A3B8" font-family="Inter">approved</text>
+          </svg>
+          <div class="dl">
+            <div class="dli"><span class="dld" style="background:#0D9488"></span><span class="dln">Approved</span><span class="dlp">88%</span></div>
+            <div class="dli"><span class="dld" style="background:#D97706"></span><span class="dln">Pending</span><span class="dlp">7%</span></div>
+            <div class="dli"><span class="dld" style="background:#DC2626"></span><span class="dln">Failed</span><span class="dlp">5%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Recent KYC activity</div><button class="btn btn-sm btn-gh" onclick="nav('kyc-list',null)">View all <i class="ti ti-arrow-right"></i></button></div>
+      <div class="tw"><table>
+        <thead><tr><th>Reference</th><th>Enterprise</th><th>Applicant</th><th>Type</th><th>National DB</th><th>AML</th><th>Status</th><th>Time</th></tr></thead>
+        <tbody id="dash-table"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ENTERPRISES -->
+  <div class="sec" id="s-enterprises">
+    <div class="fb">
+      <input type="text" placeholder="Search enterprises…" style="min-width:180px">
+      <select><option>All sectors</option><option>Banking</option><option>Telecom</option><option>Microfinance</option><option>Government</option><option>Insurance</option></select>
+      <select><option>All statuses</option><option>Active</option><option>Pending</option><option>Suspended</option></select>
+      <div class="sp"></div>
+      <button class="btn btn-t" onclick="nav('new-ent',null)"><i class="ti ti-plus"></i>Add enterprise</button>
+    </div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Enterprise</th><th>Country</th><th>Sector</th><th>Model</th><th>KYC count</th><th>Status</th><th>Created</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div style="font-weight:600">Zenith Bank Nigeria</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zenith-bank-ng</div></td><td>Nigeria</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>7,842</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 8, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">MTN Ghana</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">mtn-ghana</div></td><td>Ghana</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>5,219</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 22, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Equity Bank Kenya</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">equity-bank-ke</div></td><td>Kenya</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>3,104</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Feb 14, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">LAPO Microfinance</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">lapo-mfi-ng</div></td><td>Nigeria</td><td><span class="bdg bb">Microfinance</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,988</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 3, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">ZB Bank Zimbabwe</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zb-bank-zw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,124</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 18, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Econet Wireless Zimbabwe</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">econet-zw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>874</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Apr 2, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Ghana Police Service</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">ghana-police</div></td><td>Ghana</td><td><span class="bdg bb">Government</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,341</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 20, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Sanlam Kenya Insurance</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">sanlam-ke</div></td><td>Kenya</td><td><span class="bdg bb">Insurance</span></td><td><span class="bdg bs">Check Status</span></td><td>512</td><td><span class="bdg ba"><i class="ti ti-point-filled"></i>Pending</span></td><td style="color:var(--tx3)">May 9, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <!-- CREATE ENTERPRISE -->
+  <div class="sec" id="s-new-ent">
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px">
+      <div>
+        <div class="card cp" style="margin-bottom:12px">
+          <div class="sll">Enterprise details</div>
+          <div class="fr"><div class="fg"><label>Legal entity name *</label><input type="text" placeholder="e.g. Zenith Bank Nigeria Ltd"></div><div class="fg"><label>Short identifier *</label><input type="text" placeholder="e.g. zenith-bank-ng"><span class="hint">Used in API calls and references</span></div></div>
+          <div class="fr"><div class="fg"><label>Industry sector *</label><select><option value="">Select sector…</option><option>Banking</option><option>Telecom</option><option>Microfinance</option><option>Government</option><option>Insurance</option><option>Fintech</option></select></div><div class="fg"><label>Country *</label><select><option value="">Select country…</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Zimbabwe</option><option>South Africa</option><option>Ethiopia</option><option>Tanzania</option><option>Uganda</option><option>Senegal</option><option>Côte d'Ivoire</option></select></div></div>
+          <div class="fr"><div class="fg"><label>Contact name *</label><input type="text" placeholder="Full name"></div><div class="fg"><label>Contact email *</label><input type="email" placeholder="contact@enterprise.com"></div></div>
+          <div class="fg"><label>Registered address</label><textarea rows="2" placeholder="Street, city, country"></textarea></div>
+          <div class="sll">Operating model *</div>
+          <div style="display:flex;gap:10px">
+            <div class="mo" id="mo1" onclick="pickM('mo1','mo2')"><div class="mot">Check Status</div><div class="mos">Pass/Fail result only. Best for privacy-first institutions.</div></div>
+            <div class="mo sel" id="mo2" onclick="pickM('mo2','mo1')"><div class="mot">Admin Panel</div><div class="mos">Full data, step results and failure reasons.</div></div>
+          </div>
+        </div>
+        <div class="card cp">
+          <div class="sll">Verification checks</div>
+          <div class="ckgrid">
+            <label class="ckg"><input type="checkbox" checked>National ID Check API</label>
+            <label class="ckg"><input type="checkbox" checked>Face Match &amp; Liveness</label>
+            <label class="ckg"><input type="checkbox" checked>AML / Blacklist API</label>
+            <label class="ckg"><input type="checkbox" checked>PEP Screening API</label>
+            <label class="ckg"><input type="checkbox" checked>OTP Verification</label>
+            <label class="ckg"><input type="checkbox">Risk Scoring Engine</label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn btn-t" onclick="entOK()"><i class="ti ti-check"></i>Create enterprise</button>
+            <button class="btn">Cancel</button>
+          </div>
+          <div class="toast" id="etst"><i class="ti ti-circle-check" style="font-size:16px"></i>Enterprise created. API key issued and emailed to the contact.</div>
+        </div>
+      </div>
+      <div>
+        <div class="card cp" style="margin-bottom:11px">
+          <div class="sll">Quick reference</div>
+          <div class="ir"><span class="ik">Admin Panel</span><span>Full data access</span></div>
+          <div class="ir"><span class="ik">Check Status</span><span>Result only</span></div>
+          <div class="ir"><span class="ik">API key</span><span>Auto-generated</span></div>
+          <div class="ir"><span class="ik">Onboarding SLA</span><span>24 hours</span></div>
+        </div>
+        <div class="card cp">
+          <div class="sll">Supported countries</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <span class="bdg bt">Nigeria</span><span class="bdg bt">Ghana</span><span class="bdg bt">Kenya</span><span class="bdg bt">Zimbabwe</span><span class="bdg bt">S. Africa</span><span class="bdg bt">Ethiopia</span><span class="bdg bt">Tanzania</span><span class="bdg bt">Uganda</span><span class="bdg bt">Senegal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KYC LIST -->
+  <div class="sec" id="s-kyc-list">
+    <div class="fb">
+      <input type="text" id="kf-search" placeholder="Search name, reference, ID…" oninput="filterKyc()" style="min-width:190px">
+      <select id="kf-status" onchange="filterKyc()"><option value="">All statuses</option><option>Approved</option><option>Pending</option><option>Failed</option></select>
+      <select id="kf-ent" onchange="filterKyc()"><option value="">All enterprises</option><option>Zenith Bank Nigeria</option><option>MTN Ghana</option><option>Equity Bank Kenya</option><option>LAPO Microfinance</option><option>ZB Bank Zimbabwe</option><option>Econet Wireless Zimbabwe</option><option>Ghana Police Service</option><option>Sanlam Kenya</option></select>
+      <select id="kf-type" onchange="filterKyc()"><option value="">All types</option><option>Account opening</option><option>SIM registration</option><option>Loan onboarding</option><option>Biometric enrolment</option><option>KYC refresh</option></select>
+      <select id="kf-country" onchange="filterKyc()"><option value="">All countries</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Zimbabwe</option></select>
+      <div class="sp"></div>
+      <span id="kyc-count" style="font-size:12px;color:var(--tx3);font-weight:500"></span>
+      <button class="btn"><i class="ti ti-download"></i>Export</button>
+      <button class="btn btn-t" onclick="nav('kyc-flow',null)"><i class="ti ti-plus"></i>New KYC</button>
+    </div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Reference</th><th>Enterprise</th><th>Applicant</th><th>Country</th><th>Type</th><th>OCR</th><th>National DB</th><th>AML/PEP</th><th>Status</th><th>Date</th><th></th></tr></thead>
+      <tbody id="kyc-tbody"></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- KYC FLOW -->
+  <div class="sec" id="s-kyc-flow">
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px">
+      <div>
+        <div class="card cp">
+          <div class="steps" id="ksteps">
+            <div class="step done"><div class="sc"><i class="ti ti-check" style="font-size:10px"></i></div><div class="slb">Enterprise</div></div>
+            <div class="step cur" id="st2"><div class="sc">2</div><div class="slb">Upload doc</div></div>
+            <div class="step" id="st3"><div class="sc">3</div><div class="slb">OCR review</div></div>
+            <div class="step" id="st4"><div class="sc">4</div><div class="slb">National DB</div></div>
+            <div class="step" id="st5"><div class="sc">5</div><div class="slb">AML / PEP</div></div>
+            <div class="step" id="st6"><div class="sc">6</div><div class="slb">Decision</div></div>
+          </div>
+          <div class="kp on" id="kp2">
+            <div class="fr" style="margin-bottom:11px">
+              <div class="fg"><label>Enterprise *</label><select><option>Zenith Bank Nigeria</option><option>MTN Ghana</option><option>Equity Bank Kenya</option><option>LAPO Microfinance</option><option>ZB Bank Zimbabwe</option><option>Ghana Police Service</option></select></div>
+              <div class="fg"><label>KYC type *</label><select><option>Account opening</option><option>SIM registration</option><option>Loan onboarding</option><option>Biometric enrolment</option><option>KYC refresh</option></select></div>
+            </div>
+            <div class="fr" style="margin-bottom:11px">
+              <div class="fg"><label>Applicant full name *</label><input type="text" placeholder="As on document"></div>
+              <div class="fg"><label>Document type *</label><select><option>National ID</option><option>Passport</option><option>Driver's licence</option><option>Voter's card</option></select></div>
+            </div>
+            <div class="uz" id="uzone" onclick="doUp()">
+              <i class="ti ti-cloud-upload" id="uico"></i>
+              <div style="font-size:12px;font-weight:500;color:var(--tx2);margin-bottom:3px" id="utxt">Click to upload or drag &amp; drop</div>
+              <div style="font-size:10px;color:var(--tx3)">JPEG, PNG or PDF — max 5 MB</div>
+            </div>
+            <div id="uprog" style="display:none;margin-top:8px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tx2);margin-bottom:4px"><span>national_id_front.jpg</span><span id="upct">0%</span></div>
+              <div class="pbar-w"><div class="pbar" id="pb"></div></div>
+            </div>
+          </div>
+          <div class="kp" id="kp3">
+            <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:11px">
+              <div style="font-size:10px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;display:flex;align-items:center;gap:5px"><i class="ti ti-scan" style="font-size:13px;color:var(--teal)"></i>OCR extracted fields <span class="bdg bt" style="margin-left:3px">97.1% confidence</span></div>
+              <div class="ir"><span class="ik">Full name</span><div class="fg" style="margin:0;flex:1"><input type="text" value="Amara Chisom Okafor"></div></div>
+              <div class="ir"><span class="ik">National ID</span><div class="fg" style="margin:0;flex:1"><input type="text" value="NGA-1988-74830921-6" style="font-family:var(--m)"></div></div>
+              <div class="ir"><span class="ik">Date of birth</span><div class="fg" style="margin:0;flex:1"><input type="text" value="22 April 1988"></div></div>
+              <div class="ir" style="border:none"><span class="ik">Document expiry</span><div class="fg" style="margin:0;flex:1"><input type="text" value="15 March 2029"></div></div>
+            </div>
+          </div>
+          <div class="kp" id="kp4">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;margin-bottom:12px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="color:#fff;font-size:17px"></i></div>
+              <div><div style="font-weight:600;font-size:12px;color:#14532D">National Database — Identity confirmed</div><div style="font-size:11px;color:#166534;margin-top:2px">Matched with 99.3% confidence</div></div>
+            </div>
+            <div class="cki"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-user-check" style="color:var(--grn)"></i></div>Record status</div><span class="bdg bg">Active citizen</span></div>
+            <div class="cki"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-text-recognition" style="color:var(--grn)"></i></div>Name match</div><span class="bdg bg">Exact match</span></div>
+            <div class="cki" style="border:none"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-id-badge" style="color:var(--grn)"></i></div>Document validity</div><span class="bdg bg">Valid — expires 2029</span></div>
+          </div>
+          <div class="kp" id="kp5">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;margin-bottom:12px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-shield-check" style="color:#fff;font-size:17px"></i></div>
+              <div><div style="font-weight:600;font-size:12px;color:#14532D">AML &amp; PEP — Clear</div><div style="font-size:11px;color:#166534;margin-top:2px">Screened against OFAC, UN sanctions, GIABA watchlists</div></div>
+            </div>
+            <div class="cki"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-list-search" style="color:var(--amb)"></i></div>AML blacklist</div><span class="bdg bg">No match</span></div>
+            <div class="cki"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-gavel" style="color:var(--amb)"></i></div>UN sanctions</div><span class="bdg bg">No match</span></div>
+            <div class="cki" style="border:none"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-user-star" style="color:var(--amb)"></i></div>PEP status</div><span class="bdg bg">Not a PEP</span></div>
+          </div>
+          <div class="kp" id="kp6">
+            <div style="text-align:center;padding:16px 0 12px">
+              <div style="width:52px;height:52px;border-radius:50%;background:var(--grnL);border:2px solid #86EFAC;display:flex;align-items:center;justify-content:center;margin:0 auto 10px"><i class="ti ti-circle-check" style="color:var(--grn);font-size:26px"></i></div>
+              <div style="font-size:16px;font-weight:600;margin-bottom:3px">KYC Approved</div>
+              <div style="font-size:12px;color:var(--tx2)">Reference: <span style="font-family:var(--m);background:var(--slL);padding:1px 6px;border-radius:3px">KYC-01125</span></div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:13px">
+              <div class="cki" style="padding:8px 12px"><div class="cil"><div class="cic" style="background:var(--tealL)"><i class="ti ti-scan" style="color:var(--teal)"></i></div>OCR extraction</div><span class="bdg bt">97.1% confidence</span></div>
+              <div class="cki" style="padding:8px 12px"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-database" style="color:var(--grn)"></i></div>National Database</div><span class="bdg bg"><i class="ti ti-check"></i>Match</span></div>
+              <div class="cki" style="padding:8px 12px;border:none"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-shield-check" style="color:var(--grn)"></i></div>AML / PEP</div><span class="bdg bg"><i class="ti ti-check"></i>Clear</span></div>
+            </div>
+            <div style="display:flex;gap:8px"><button class="btn btn-t"><i class="ti ti-download"></i>Download report</button><button class="btn btn-i" onclick="resetKyc()"><i class="ti ti-plus"></i>New KYC</button></div>
+          </div>
+          <div id="knav" style="display:flex;justify-content:space-between;padding-top:13px;margin-top:13px;border-top:1px solid var(--bd)">
+            <button class="btn" id="btnBack" onclick="kBack()" style="visibility:hidden"><i class="ti ti-arrow-left"></i>Back</button>
+            <button class="btn btn-i" id="btnNext" onclick="kNext()">Continue <i class="ti ti-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card cp" style="margin-bottom:11px">
+          <div class="sll">Checks queued</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-database" style="font-size:13px;color:var(--teal)"></i>National ID Check API</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-scan-eye" style="font-size:13px;color:var(--teal)"></i>Face Match &amp; Liveness</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-shield" style="font-size:13px;color:var(--teal)"></i>AML / Blacklist API</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-user-star" style="font-size:13px;color:var(--teal)"></i>PEP Screening API</div>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-device-mobile-message" style="font-size:13px;color:var(--teal)"></i>OTP Verification</div>
+          </div>
+        </div>
+        <div class="card cp">
+          <div class="sll">Processing SLA</div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">OCR</span><span>&lt; 500ms</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">National DB</span><span>&lt; 350ms</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">AML / PEP</span><span>&lt; 250ms</span></div>
+          <div class="ir" style="font-size:11px;border:none"><span class="ik" style="min-width:100px">Total</span><span style="font-weight:600;color:var(--teal)">&lt; 2.0s</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="sec" id="s-reports">
+    <div class="pills" id="report-pills">
+      <button class="pill on" data-period="30d" onclick="setPeriod(this,'30d')">Last 30 days</button>
+      <button class="pill" data-period="q" onclick="setPeriod(this,'q')">Last quarter</button>
+      <button class="pill" data-period="y" onclick="setPeriod(this,'y')">This year</button>
+      <button class="pill" data-period="custom" onclick="setPeriod(this,'custom')">Custom range</button>
+      <div class="date-range" id="date-range">
+        <span style="font-size:12px;color:var(--tx2);font-weight:500">From</span>
+        <input type="date" id="date-from" onchange="applyCustom()">
+        <span style="font-size:12px;color:var(--tx2);font-weight:500">To</span>
+        <input type="date" id="date-to" onchange="applyCustom()">
+      </div>
+      <div class="sp"></div>
+      <button class="btn"><i class="ti ti-table-export"></i>Export CSV</button>
+      <button class="btn"><i class="ti ti-file-type-pdf"></i>Export PDF</button>
+    </div>
+    <div style="font-size:12px;color:var(--tx2);margin-bottom:12px;font-weight:500" id="period-label">Showing: Last 30 days (May 20 – Jun 19, 2025)</div>
+    <div class="g3" id="report-stats"></div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div class="ct">Verifications by enterprise</div></div>
+        <div class="tw"><table><thead><tr><th>Enterprise</th><th>Total</th><th>Approved</th><th>Failed</th><th>Rate</th></tr></thead><tbody id="ent-report"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Top failure reasons</div></div>
+        <div class="cp" style="padding-top:10px" id="fail-bars"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">API performance</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>API check</th><th>Calls</th><th>Avg latency</th><th>Pass rate</th><th>SLA</th></tr></thead>
+        <tbody id="api-perf"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- AUDIT -->
+  <div class="sec" id="s-audit">
+    <div class="fb">
+      <input type="text" placeholder="Search events, actors, references…" style="min-width:200px">
+      <select><option>All event types</option><option>KYC approved</option><option>KYC failed</option><option>KYC flagged</option><option>Document uploaded</option><option>Enterprise created</option><option>API key rotated</option><option>Admin login</option></select>
+      <select><option>All actors</option><option>System</option><option>Admin</option><option>Enterprise agent</option></select>
+      <div class="sp"></div>
+      <button class="btn"><i class="ti ti-download"></i>Export log</button>
+    </div>
+    <div class="card cp">
+      <div class="le"><div class="lt">09:18:44</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: Zenith Bank Nigeria · Actor: System · Applicant: Amara Okafor · All 5 checks passed</div><span class="lrf">KYC-01104</span></div></div>
+      <div class="le"><div class="lt">09:14:21</div><div class="lic" style="background:var(--indL)"><i class="ti ti-upload" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">Document uploaded</div><div class="ldt">Enterprise: Zenith Bank Nigeria · Actor: agent@zenithbank.ng · File: national_id_front.jpg · OCR: 97.1%</div><span class="lrf">KYC-01104</span></div></div>
+      <div class="le"><div class="lt">09:07:33</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: MTN Ghana · Applicant: Kofi Mensah Asante · SIM registration completed</div><span class="lrf">KYC-01103</span></div></div>
+      <div class="le"><div class="lt">09:01:05</div><div class="lic" style="background:var(--ambL)"><i class="ti ti-flag" style="color:var(--amb);font-size:13px"></i></div><div><div class="lev">KYC flagged for manual review</div><div class="ldt">Enterprise: LAPO Microfinance · Reason: GIABA watchlist partial name match · Applicant: Fatou Diallo</div><span class="lrf">KYC-01102</span></div></div>
+      <div class="le"><div class="lt">08:54:18</div><div class="lic" style="background:var(--redL)"><i class="ti ti-circle-x" style="color:var(--red);font-size:13px"></i></div><div><div class="lev">KYC failed</div><div class="ldt">Enterprise: Equity Bank Kenya · Reason: National DB mismatch · Applicant: Wanjiru Kamau</div><span class="lrf">KYC-01101</span></div></div>
+      <div class="le"><div class="lt">08:43:52</div><div class="lic" style="background:var(--indL)"><i class="ti ti-key" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">API key rotated</div><div class="ldt">Enterprise: MTN Ghana · Actor: Platform Admin · Old key revoked, new key issued</div></div></div>
+      <div class="le"><div class="lt">08:30:17</div><div class="lic" style="background:var(--slL)"><i class="ti ti-login" style="color:var(--sl);font-size:13px"></i></div><div><div class="lev">Admin login</div><div class="ldt">Actor: Platform Admin · IP: 197.210.x.x · MFA: verified</div></div></div>
+      <div class="le" style="border:none"><div class="lt">07:58:44</div><div class="lic" style="background:var(--tealL)"><i class="ti ti-building" style="color:var(--teal);font-size:13px"></i></div><div><div class="lev">Enterprise created</div><div class="ldt">ZB Bank Zimbabwe onboarded · Model: Admin Panel · API key issued</div></div></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="sec" id="s-settings">
+    <div class="g2">
+      <div class="card cp">
+        <div class="sll">Platform settings</div>
+        <div class="fg"><label>Platform display name</label><input type="text" value="eKYC Verification Platform"></div>
+        <div class="fr"><div class="fg"><label>Default region</label><select><option>West Africa</option><option>East Africa</option><option>Southern Africa</option></select></div><div class="fg"><label>Session timeout (min)</label><input type="number" value="30"></div></div>
+        <div class="fg"><label>MFA requirement</label><select><option>Required for all users</option><option>Admins only</option><option>Optional</option></select></div>
+        <button class="btn btn-t" style="margin-top:4px"><i class="ti ti-device-floppy"></i>Save settings</button>
+      </div>
+      <div class="card cp">
+        <div class="sll">Alert notifications</div>
+        <div class="tr2"><div><div style="font-weight:500;font-size:13px">KYC failure alert</div><div style="font-size:11px;color:var(--tx3)">Notify when a verification fails</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="tr2"><div><div style="font-weight:500;font-size:13px">AML watchlist match</div><div style="font-size:11px;color:var(--tx3)">Immediate alert on any hit</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="tr2"><div><div style="font-weight:500;font-size:13px">Daily digest email</div><div style="font-size:11px;color:var(--tx3)">Summary of daily KYC activity</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="tr2" style="border:none"><div><div style="font-weight:500;font-size:13px">API SLA breach</div><div style="font-size:11px;color:var(--tx3)">Alert when latency exceeds threshold</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API KEYS -->
+  <div class="sec" id="s-api-keys">
+    <div class="card" style="margin-bottom:13px">
+      <div class="ch"><div class="ct">Active API keys</div><button class="btn btn-t btn-sm"><i class="ti ti-plus"></i>Generate key</button></div>
+      <div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Zenith Bank Nigeria</div><div class="km">yk_live_znb_••••••••4a2f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">7,842 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">MTN Ghana</div><div class="km">yk_live_mtn_••••••••9c3d</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">5,219 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Equity Bank Kenya</div><div class="km">yk_live_ebk_••••••••7e1a</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">3,104 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">ZB Bank Zimbabwe</div><div class="km">yk_live_zbb_••••••••c21e</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">1,124 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Econet Wireless Zim</div><div class="km">yk_live_ecz_••••••••d88f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">874 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr" style="border:none"><div style="font-weight:600;font-size:12px;min-width:170px">Sanlam Kenya</div><div class="km">yk_test_slm_••••••••f38b</div><span class="bdg ba">Test mode</span><div style="font-size:11px;color:var(--tx3)">512 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+// ── Navigation ──
+const titles={dashboard:'Dashboard',enterprises:'Enterprises','new-ent':'Create enterprise','kyc-list':'KYC requests','kyc-flow':'New KYC — guided flow',reports:'Reports',audit:'Audit logs',settings:'Settings','api-keys':'API keys'};
+function nav(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  document.getElementById('ptitle').textContent=titles[id]||id;
+}
+function pickM(a,b){document.getElementById(a).classList.add('sel');document.getElementById(b).classList.remove('sel');}
+function entOK(){document.getElementById('etst').classList.add('on');}
+
+// ── Dashboard bar chart ──
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vols=[418,574,491,638,712,344,261];
+const mx=Math.max(...vols),vc=document.getElementById('vchart');
+if(vc)days.forEach((d,i)=>{const h=Math.round((vols[i]/mx)*91);vc.innerHTML+=`<div class="bcc"><div class="bcv">${vols[i]}</div><div class="bcb" style="height:${h}px;background:${i===4?'#0D9488':'#CCFBF1'}"></div><div class="bcl">${d}</div></div>`;});
+
+// ── KYC full dataset ──
+const KYC=[
+  {ref:'KYC-01125',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Emeka Nwosu',type:'Account opening',ocr:'96.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01124',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Tafadzwa Moyo',type:'Account opening',ocr:'95.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01123',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Chiedza Mutasa',type:'SIM registration',ocr:'94.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01122',ent:'MTN Ghana',country:'Ghana',name:'Abena Owusu',type:'SIM registration',ocr:'93.7%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-19'},
+  {ref:'KYC-01121',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Tinashe Chirwa',type:'Loan onboarding',ocr:'97.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01120',ent:'Equity Bank Kenya',country:'Kenya',name:'Otieno Odhiambo',type:'Account opening',ocr:'92.0%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-18'},
+  {ref:'KYC-01119',ent:'LAPO Microfinance',country:'Nigeria',name:'Ngozi Adeleke',type:'Loan onboarding',ocr:'95.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01118',ent:'Ghana Police Service',country:'Ghana',name:'Kwabena Asante',type:'Biometric enrolment',ocr:'98.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01117',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Rudo Ncube',type:'KYC refresh',ocr:'94.6%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
+  {ref:'KYC-01116',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Chukwuemeka Obi',type:'Account opening',ocr:'91.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-17'},
+  {ref:'KYC-01115',ent:'MTN Ghana',country:'Ghana',name:'Efua Mensah',type:'SIM registration',ocr:'96.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
+  {ref:'KYC-01114',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Farai Dube',type:'SIM registration',ocr:'93.4%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-17'},
+  {ref:'KYC-01113',ent:'Equity Bank Kenya',country:'Kenya',name:'Achieng Atieno',type:'Loan onboarding',ocr:'97.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
+  {ref:'KYC-01112',ent:'LAPO Microfinance',country:'Nigeria',name:'Bola Adeyemi',type:'Loan onboarding',ocr:'95.0%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-16'},
+  {ref:'KYC-01111',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Simbarashe Mhlanga',type:'Account opening',ocr:'96.7%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
+  {ref:'KYC-01110',ent:'Ghana Police Service',country:'Ghana',name:'Akua Boateng',type:'Biometric enrolment',ocr:'98.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
+  {ref:'KYC-01109',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Funmi Olatunji',type:'KYC refresh',ocr:'94.3%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
+  {ref:'KYC-01108',ent:'MTN Ghana',country:'Ghana',name:'Kojo Antwi',type:'SIM registration',ocr:'92.8%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-15'},
+  {ref:'KYC-01107',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Nyasha Zimuto',type:'SIM registration',ocr:'95.5%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01106',ent:'LAPO Microfinance',country:'Nigeria',name:'Yinka Balogun',type:'Loan onboarding',ocr:'93.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01105',ent:'Equity Bank Kenya',country:'Kenya',name:'Mumbi Wangari',type:'Account opening',ocr:'97.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01104',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Amara Okafor',type:'Account opening',ocr:'97.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01103',ent:'MTN Ghana',country:'Ghana',name:'Kofi Mensah Asante',type:'SIM registration',ocr:'94.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-13'},
+  {ref:'KYC-01102',ent:'LAPO Microfinance',country:'Nigeria',name:'Fatou Diallo',type:'Loan onboarding',ocr:'92.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-13'},
+  {ref:'KYC-01101',ent:'Equity Bank Kenya',country:'Kenya',name:'Wanjiru Kamau',type:'Account opening',ocr:'93.6%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-13'},
+  {ref:'KYC-01100',ent:'Ghana Police Service',country:'Ghana',name:'Kwame Asiedu Boateng',type:'Biometric enrolment',ocr:'98.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-12'},
+];
+
+function stBadge(s){if(s==='Approved')return`<span class="bdg bg"><i class="ti ti-check"></i>Approved</span>`;if(s==='Pending')return`<span class="bdg ba"><i class="ti ti-clock"></i>Pending</span>`;return`<span class="bdg br"><i class="ti ti-x"></i>Failed</span>`;}
+function ndbBadge(v){return v==='Match'?`<span class="bdg bg"><i class="ti ti-check"></i>Match</span>`:`<span class="bdg br"><i class="ti ti-x"></i>Mismatch</span>`;}
+function amlBadge(v){if(v==='Clear')return`<span class="bdg bg"><i class="ti ti-check"></i>Clear</span>`;if(v==='Review')return`<span class="bdg ba"><i class="ti ti-alert-triangle"></i>Review</span>`;return`<span class="bdg br"><i class="ti ti-x"></i>Hit</span>`;}
+
+// ── Dashboard table (last 5) ──
+const dt=document.getElementById('dash-table');
+KYC.slice(0,5).forEach(r=>{dt.innerHTML+=`<tr><td><span style="font-family:var(--m);font-size:10px;color:var(--tx3)">${r.ref}</span></td><td><b>${r.ent}</b></td><td>${r.name}</td><td>${r.type}</td><td>${ndbBadge(r.ndb)}</td><td>${amlBadge(r.aml)}</td><td>${stBadge(r.status)}</td><td style="color:var(--tx3);font-size:11px">${r.date}</td></tr>`;});
+
+// ── KYC Requests with live filtering ──
+function filterKyc(){
+  const s=(document.getElementById('kf-search').value||'').toLowerCase();
+  const st=document.getElementById('kf-status').value;
+  const en=document.getElementById('kf-ent').value;
+  const ty=document.getElementById('kf-type').value;
+  const co=document.getElementById('kf-country').value;
+  const filtered=KYC.filter(r=>{
+    if(s&&!r.name.toLowerCase().includes(s)&&!r.ref.toLowerCase().includes(s)&&!r.ent.toLowerCase().includes(s))return false;
+    if(st&&r.status!==st)return false;
+    if(en&&r.ent!==en)return false;
+    if(ty&&r.type!==ty)return false;
+    if(co&&r.country!==co)return false;
+    return true;
+  });
+  const tb=document.getElementById('kyc-tbody');
+  document.getElementById('kyc-count').textContent=`${filtered.length} record${filtered.length!==1?'s':''}`;
+  if(!filtered.length){tb.innerHTML=`<tr><td colspan="11" class="empty-row" style="padding:20px">No records match the selected filters</td></tr>`;return;}
+  tb.innerHTML=filtered.map(r=>`<tr>
+    <td><span style="font-family:var(--m);font-size:10px;color:var(--tx3)">${r.ref}</span></td>
+    <td><b>${r.ent}</b></td>
+    <td>${r.name}</td>
+    <td><span class="bdg bs">${r.country}</span></td>
+    <td>${r.type}</td>
+    <td><span class="bdg bt">${r.ocr}</span></td>
+    <td>${ndbBadge(r.ndb)}</td>
+    <td>${amlBadge(r.aml)}</td>
+    <td>${stBadge(r.status)}</td>
+    <td style="color:var(--tx3);font-size:11px">${r.date}</td>
+    <td><button class="btn btn-sm">Detail</button></td>
+  </tr>`).join('');
+}
+filterKyc();
+
+// ── Reports data per period ──
+const REPORT_DATA={
+  '30d':{label:'Last 30 days (May 20 – Jun 19, 2025)',total:5614,time:'1.9s',rej:'4.2%',totalD:'+11%',timeD:'−0.2s',rejD:'+0.3%',
+    ents:[['Zenith Bank Nigeria',2301,2109,98,'91.7%'],['MTN Ghana',1512,1381,67,'91.3%'],['Equity Bank Kenya',988,882,58,'89.3%'],['LAPO Microfinance',601,541,34,'90.0%'],['ZB Bank Zimbabwe',421,388,18,'92.2%'],['Ghana Police Service',212,204,7,'96.2%']],
+    bars:[[38,'#DC2626','National DB mismatch'],[25,'#D97706','AML watchlist hit'],[19,'#4F46E5','OCR low confidence'],[10,'#0D9488','Expired document'],[8,'#94A3B8','Liveness failed']],
+    api:[['National ID Check API',5614,'318ms','95.8%','bg'],['Face Match & Liveness',4890,'493ms','98.1%','bg'],['AML / Blacklist API',5614,'202ms','99.6%','bg'],['PEP Screening API',5614,'217ms','99.5%','bg'],['OTP SMS API',4102,'641ms','96.9%','ba']]},
+  'q':{label:'Last quarter (Jan 1 – Mar 31, 2025)',total:14820,time:'2.1s',rej:'4.8%',totalD:'+18%',timeD:'+0.1s',rejD:'+0.5%',
+    ents:[['Zenith Bank Nigeria',5800,5220,290,'90.0%'],['MTN Ghana',3900,3510,195,'90.0%'],['Equity Bank Kenya',2600,2288,156,'88.0%'],['LAPO Microfinance',1520,1368,76,'90.0%'],['ZB Bank Zimbabwe',780,717,39,'91.9%'],['Ghana Police Service',420,400,14,'95.2%']],
+    bars:[[36,'#DC2626','National DB mismatch'],[27,'#D97706','AML watchlist hit'],[20,'#4F46E5','OCR low confidence'],[11,'#0D9488','Expired document'],[6,'#94A3B8','Liveness failed']],
+    api:[['National ID Check API',14820,'334ms','95.1%','bg'],['Face Match & Liveness',12900,'511ms','97.8%','bg'],['AML / Blacklist API',14820,'208ms','99.4%','bg'],['PEP Screening API',14820,'221ms','99.3%','bg'],['OTP SMS API',10800,'672ms','96.4%','ba']]},
+  'y':{label:'This year (Jan 1 – Jun 19, 2025)',total:31200,time:'2.0s',rej:'4.5%',totalD:'+24%',timeD:'−0.1s',rejD:'+0.2%',
+    ents:[['Zenith Bank Nigeria',12100,10890,605,'90.0%'],['MTN Ghana',8200,7380,410,'90.0%'],['Equity Bank Kenya',5400,4752,324,'88.0%'],['LAPO Microfinance',3200,2880,160,'90.0%'],['ZB Bank Zimbabwe',1800,1656,90,'92.0%'],['Ghana Police Service',900,859,27,'95.4%']],
+    bars:[[37,'#DC2626','National DB mismatch'],[26,'#D97706','AML watchlist hit'],[20,'#4F46E5','OCR low confidence'],[10,'#0D9488','Expired document'],[7,'#94A3B8','Liveness failed']],
+    api:[['National ID Check API',31200,'325ms','95.4%','bg'],['Face Match & Liveness',27100,'502ms','98.0%','bg'],['AML / Blacklist API',31200,'205ms','99.5%','bg'],['PEP Screening API',31200,'219ms','99.4%','bg'],['OTP SMS API',22800,'658ms','96.7%','ba']]},
+  'custom':{label:'Custom range',total:0,time:'—',rej:'—',totalD:'',timeD:'',rejD:'',ents:[],bars:[],api:[]}
+};
+
+let curPeriod='30d';
+function setPeriod(el,p){
+  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  curPeriod=p;
+  const dr=document.getElementById('date-range');
+  dr.classList.toggle('on',p==='custom');
+  if(p!=='custom')renderReport(p);
+}
+function applyCustom(){
+  const f=document.getElementById('date-from').value;
+  const t=document.getElementById('date-to').value;
+  if(!f||!t)return;
+  const fd=new Date(f),td=new Date(t);
+  const days=Math.max(1,Math.round((td-fd)/(86400000)));
+  const scale=days/30;
+  const base=REPORT_DATA['30d'];
+  const d={
+    label:`Custom range: ${f} to ${t} (${days} days)`,
+    total:Math.round(base.total*scale),time:'1.9s',rej:'4.2%',
+    totalD:'custom range',timeD:'avg',rejD:'avg',
+    ents:base.ents.map(e=>{const t2=Math.round(e[1]*scale),a=Math.round(e[2]*scale),f2=Math.round(e[3]*scale);return[e[0],t2,a,f2,e[4]];}),
+    bars:base.bars,api:base.api
+  };
+  renderReport(null,d);
+}
+function renderReport(p,override){
+  const d=override||REPORT_DATA[p];
+  document.getElementById('period-label').textContent='Showing: '+d.label;
+  document.getElementById('report-stats').innerHTML=`
+    <div class="stat s-t"><div class="sic"><i class="ti ti-id-badge-2"></i></div><div class="sv">${d.total.toLocaleString()}</div><div class="sl2">Verifications</div><div class="sd up"><i class="ti ti-trending-up"></i>${d.totalD}</div></div>
+    <div class="stat s-i"><div class="sic"><i class="ti ti-bolt"></i></div><div class="sv">${d.time}</div><div class="sl2">Avg processing time</div><div class="sd up"><i class="ti ti-trending-down"></i>${d.timeD}</div></div>
+    <div class="stat s-a"><div class="sic"><i class="ti ti-alert-triangle"></i></div><div class="sv">${d.rej}</div><div class="sl2">Rejection rate</div><div class="sd dn"><i class="ti ti-trending-up"></i>${d.rejD}</div></div>`;
+  if(d.ents.length){
+    document.getElementById('ent-report').innerHTML=d.ents.map(e=>`<tr><td style="font-weight:500">${e[0]}</td><td>${e[1].toLocaleString()}</td><td>${e[2].toLocaleString()}</td><td>${e[3].toLocaleString()}</td><td style="font-weight:600;color:var(--grn)">${e[4]}</td></tr>`).join('');
+  }else{
+    document.getElementById('ent-report').innerHTML=`<tr><td colspan="5" class="empty-row" style="padding:16px">Select a date range to view data</td></tr>`;
+  }
+  document.getElementById('fail-bars').innerHTML=d.bars.map(b=>`<div class="hb"><div class="hbl"><span>${b[2]}</span><span style="font-weight:600">${b[0]}%</span></div><div class="hbt"><div class="hbf" style="width:${b[0]}%;background:${b[1]}"></div></div></div>`).join('');
+  document.getElementById('api-perf').innerHTML=d.api.map(a=>`<tr><td style="font-weight:500">${a[0]}</td><td>${d.total>0?Math.round(d.total*[1,0.87,1,1,0.73][d.api.indexOf(a)]).toLocaleString():'—'}</td><td>${a[2]}</td><td style="font-weight:600;color:${a[3].includes('99')?'var(--grn)':'var(--amb)'}">${a[3]}</td><td><span class="bdg b${a[4]==='bg'?'g':'a'}">${a[4]==='bg'?'<i class="ti ti-check"></i>Within SLA':'<i class="ti ti-alert-triangle"></i>Near threshold'}</span></td></tr>`).join('');
+}
+renderReport('30d');
+
+// ── KYC flow ──
+let kSt=2,uped=false;
+function kNext(){if(kSt===2&&!uped){doUp();setTimeout(adK,1800);}else adK();}
+function kBack(){if(kSt<=2)return;document.getElementById('kp'+kSt).classList.remove('on');kSt--;document.getElementById('kp'+kSt).classList.add('on');updK();}
+function adK(){if(kSt>=6)return;document.getElementById('kp'+kSt).classList.remove('on');kSt++;document.getElementById('kp'+kSt).classList.add('on');updK();}
+function updK(){
+  for(let i=2;i<=6;i++){const s=document.getElementById('st'+i);if(!s)continue;s.classList.remove('done','cur');if(i<kSt){s.classList.add('done');s.querySelector('.sc').innerHTML='<i class="ti ti-check" style="font-size:10px"></i>';}else if(i===kSt){s.classList.add('cur');s.querySelector('.sc').textContent=i;}else s.querySelector('.sc').textContent=i;}
+  document.getElementById('btnBack').style.visibility=kSt>2?'visible':'hidden';
+  document.getElementById('btnNext').style.display=kSt===6?'none':'';
+}
+function resetKyc(){document.getElementById('kp'+kSt).classList.remove('on');kSt=2;uped=false;document.getElementById('kp2').classList.add('on');document.getElementById('uprog').style.display='none';const uz=document.getElementById('uzone');uz.classList.remove('done');document.getElementById('uico').className='ti ti-cloud-upload';document.getElementById('utxt').textContent='Click to upload or drag & drop';document.getElementById('btnNext').style.display='';updK();}
+function doUp(){if(uped)return;document.getElementById('uprog').style.display='block';document.getElementById('utxt').textContent='Uploading national_id_front.jpg…';let p=0;const iv=setInterval(()=>{p=Math.min(p+Math.floor(Math.random()*16)+5,100);document.getElementById('pb').style.width=p+'%';document.getElementById('upct').textContent=p+'%';if(p>=100){clearInterval(iv);uped=true;document.getElementById('uzone').classList.add('done');document.getElementById('uico').className='ti ti-file-check';document.getElementById('utxt').textContent='national_id_front.jpg — uploaded';}},110);}
+</script>
