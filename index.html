@@ -161,6 +161,61 @@ tr:hover td{background:#F8FAFC}
 .sll{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
 .sll:first-child{margin-top:0}
 .empty-row{text-align:center;color:var(--tx3);font-style:italic;font-size:12px}
+
+/* ── ANIMATION ENGINE ── */
+@keyframes _spin{to{transform:rotate(360deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes checkPop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes _blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes ripple{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+/* Loader — small centered traditional ring */
+.ldr{display:block;width:18px;height:18px;border:2px solid #E5E7EB;border-top:2px solid #6B7280;border-radius:50%;animation:_spin .5s linear infinite;margin:0 auto}
+/* Processing header */
+.proc-hdr{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:8px;margin-bottom:11px;transition:all .4s}
+/* Dark terminal */
+.term{background:#0F172A;border-radius:8px;padding:10px 12px;font-family:var(--m);font-size:10.5px;color:#64748B;margin-bottom:11px;min-height:58px;overflow:hidden}
+.tln{margin-bottom:2px;animation:slideUp .18s ease both;line-height:1.5}
+.t-ts{color:#1E3A5F}.t-ok{color:#22C55E}.t-info{color:#38BDF8}.t-dim{color:#334155}
+.tcur{display:inline-block;width:6px;height:10px;background:#38BDF8;animation:_blink .8s step-end infinite;vertical-align:text-bottom;margin-left:1px}
+/* Confidence meter */
+.conf-row{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#F8FAFC;border-radius:7px;margin-bottom:10px}
+.conf-pct{font-size:20px;font-weight:600;color:var(--teal);min-width:44px;font-family:var(--m)}
+.conf-track{height:5px;background:var(--bd);border-radius:99px;overflow:hidden;flex:1}
+.conf-fill{height:100%;border-radius:99px;background:var(--teal);transition:width .08s}
+/* OCR revealed fields */
+.ocr-field{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12px;opacity:0}
+.ocr-field.show{animation:slideUp .25s ease both;opacity:1}
+.ocr-field:last-child{border-bottom:none}
+.ock{color:var(--tx2);font-weight:500;min-width:120px;flex-shrink:0}
+.ocv{font-family:var(--m);font-size:11px;color:var(--tx)}
+/* Animated check rows */
+.anim-cr{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:7px;margin-bottom:7px;border:1px solid var(--bd);background:var(--sl50);transition:all .3s;opacity:0}
+.anim-cr:last-child{margin-bottom:0}
+.anim-cr.show{animation:slideUp .25s ease both;opacity:1}
+.anim-cr.ok{background:var(--grnL);border-color:#BBF7D0}
+.anim-cr-l{display:flex;align-items:center;gap:8px}
+.anim-cr-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.anim-cr-n{font-size:11px;font-weight:600;color:var(--tx)}
+.anim-cr-s{font-size:10px;color:var(--tx3);margin-top:1px}
+/* Latency chip */
+.lat-chip{font-family:var(--m);font-size:10px;padding:1px 6px;border-radius:3px;background:var(--tealL);color:var(--tealD);font-weight:600;margin-left:auto}
+/* Pipeline rows */
+.pipe-row{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:7px;margin-bottom:5px;background:var(--sl50);border:1px solid var(--bd);font-size:11px;transition:all .3s}
+.pipe-row:last-child{margin-bottom:0}
+.pipe-row.run{background:var(--indL);border-color:#C7D2FE}
+.pipe-row.ok{background:var(--grnL);border-color:#BBF7D0}
+.pipe-row-l{display:flex;align-items:center;gap:7px}
+.pipe-row-ic{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;background:var(--slL)}
+/* Result circle */
+.result-c{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;position:relative}
+.result-c::before,.result-c::after{content:'';position:absolute;width:100%;height:100%;border-radius:50%;background:var(--grn);opacity:0}
+.result-c.pulse::before{animation:ripple 1.4s ease-out infinite}
+.result-c.pulse::after{animation:ripple 1.4s ease-out .6s infinite}
+.result-c i{animation:checkPop .4s cubic-bezier(.175,.885,.32,1.275) both}
+/* Decision summary */
+.dec-row{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-bottom:1px solid #F1F5F9;font-size:12px;animation:slideUp .25s ease both}
+.dec-row:last-child{border-bottom:none}
 </style>
 
 <div class="app">
@@ -342,7 +397,7 @@ tr:hover td{background:#F8FAFC}
   <div class="sec" id="s-kyc-flow">
     <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px">
       <div>
-        <div class="card cp">
+        <div class="card cp" style="display:flex;flex-direction:column;">
           <div class="steps" id="ksteps">
             <div class="step done"><div class="sc"><i class="ti ti-check" style="font-size:10px"></i></div><div class="slb">Enterprise</div></div>
             <div class="step cur" id="st2"><div class="sc">2</div><div class="slb">Upload doc</div></div>
@@ -351,6 +406,7 @@ tr:hover td{background:#F8FAFC}
             <div class="step" id="st5"><div class="sc">5</div><div class="slb">AML / PEP</div></div>
             <div class="step" id="st6"><div class="sc">6</div><div class="slb">Decision</div></div>
           </div>
+          <div id="kp-scroll" style="flex:1;overflow-y:auto;min-height:0;max-height:360px;padding-right:2px">
           <div class="kp on" id="kp2">
             <div class="fr" style="margin-bottom:11px">
               <div class="fg"><label>Enterprise *</label><select><option>Zenith Bank Nigeria</option><option>MTN Ghana</option><option>Equity Bank Kenya</option><option>LAPO Microfinance</option><option>ZB Bank Zimbabwe</option><option>Ghana Police Service</option></select></div>
@@ -371,46 +427,72 @@ tr:hover td{background:#F8FAFC}
             </div>
           </div>
           <div class="kp" id="kp3">
-            <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:11px">
-              <div style="font-size:10px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;display:flex;align-items:center;gap:5px"><i class="ti ti-scan" style="font-size:13px;color:var(--teal)"></i>OCR extracted fields <span class="bdg bt" style="margin-left:3px">97.1% confidence</span></div>
-              <div class="ir"><span class="ik">Full name</span><div class="fg" style="margin:0;flex:1"><input type="text" value="Amara Chisom Okafor"></div></div>
-              <div class="ir"><span class="ik">National ID</span><div class="fg" style="margin:0;flex:1"><input type="text" value="NGA-1988-74830921-6" style="font-family:var(--m)"></div></div>
-              <div class="ir"><span class="ik">Date of birth</span><div class="fg" style="margin:0;flex:1"><input type="text" value="22 April 1988"></div></div>
-              <div class="ir" style="border:none"><span class="ik">Document expiry</span><div class="fg" style="margin:0;flex:1"><input type="text" value="15 March 2029"></div></div>
+            <div class="proc-hdr" id="ocr-hdr" style="background:var(--indL);color:var(--indD)">
+              <span class="ldr" id="ocr-sp" style="width:16px;height:16px;flex-shrink:0"></span>
+              <div style="flex:1"><div id="ocr-title" style="font-size:12px;font-weight:600">OCR Engine — Scanning document…</div><div id="ocr-sub" style="font-size:10px;font-weight:400;opacity:.8;margin-top:1px">Detecting text regions and extracting fields</div></div>
+              <span class="lat-chip" id="ocr-lat" style="display:none"></span>
             </div>
+            <div class="term" id="ocr-term" style="height:72px;overflow:hidden"><span class="tcur"></span></div>
+            <div id="ocr-conf" style="display:none"><div class="conf-row"><div class="conf-pct" id="conf-pct">0%</div><div style="flex:1"><div style="font-size:10px;color:var(--tx2);margin-bottom:3px;font-weight:500">OCR confidence score</div><div class="conf-track"><div class="conf-fill" id="conf-fill" style="width:0"></div></div></div></div></div>
+            <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;padding:2px 11px">
+              <div class="ocr-field" id="of-name"><span class="ock">Full name</span><span class="ocv" id="ov-name"></span></div>
+              <div class="ocr-field" id="of-id"><span class="ock">National ID</span><span class="ocv" id="ov-id"></span></div>
+              <div class="ocr-field" id="of-dob"><span class="ock">Date of birth</span><span class="ocv" id="ov-dob"></span></div>
+              <div class="ocr-field" id="of-nat"><span class="ock">Nationality</span><span class="ocv" id="ov-nat"></span></div>
+              <div class="ocr-field" id="of-exp"><span class="ock">Document expiry</span><span class="ocv" id="ov-exp"></span></div>
+            </div>
+            <div id="ocr-hint" style="font-size:10px;color:var(--tx3);margin-top:7px;display:none">✓ Review and correct any fields if needed before proceeding.</div>
           </div>
           <div class="kp" id="kp4">
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;margin-bottom:12px">
-              <div style="width:36px;height:36px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-check" style="color:#fff;font-size:17px"></i></div>
-              <div><div style="font-weight:600;font-size:12px;color:#14532D">National Database — Identity confirmed</div><div style="font-size:11px;color:#166534;margin-top:2px">Matched with 99.3% confidence</div></div>
+            <div class="proc-hdr" id="ndb-hdr" style="background:#EFF6FF;color:#1D4ED8">
+              <span class="ldr" id="ndb-sp" style="width:16px;height:16px;flex-shrink:0"></span>
+              <div style="flex:1"><div id="ndb-title" style="font-size:12px;font-weight:600">Querying National Database…</div><div id="ndb-sub" style="font-size:10px;font-weight:400;opacity:.8;margin-top:1px">Connecting to government identity registry</div></div>
+              <span class="lat-chip" id="ndb-lat" style="display:none"></span>
             </div>
-            <div class="cki"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-user-check" style="color:var(--grn)"></i></div>Record status</div><span class="bdg bg">Active citizen</span></div>
-            <div class="cki"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-text-recognition" style="color:var(--grn)"></i></div>Name match</div><span class="bdg bg">Exact match</span></div>
-            <div class="cki" style="border:none"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-id-badge" style="color:var(--grn)"></i></div>Document validity</div><span class="bdg bg">Valid — expires 2029</span></div>
+            <div class="term" id="ndb-term" style="height:60px;overflow:hidden"><span class="tcur"></span></div>
+            <div id="ndb-results" style="display:none">
+              <div class="anim-cr" id="ndb-r1"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--grnL)"><i class="ti ti-user-check" style="color:var(--grn)"></i></div><div><div class="anim-cr-n">Record status</div><div class="anim-cr-s">Citizen record found</div></div></div><span class="bdg bg">Active citizen</span></div>
+              <div class="anim-cr" id="ndb-r2"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--grnL)"><i class="ti ti-text-recognition" style="color:var(--grn)"></i></div><div><div class="anim-cr-n">Name match</div><div class="anim-cr-s">Compared to official records</div></div></div><span class="bdg bg"><i class="ti ti-check"></i>Exact</span></div>
+              <div class="anim-cr" id="ndb-r3"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--grnL)"><i class="ti ti-calendar-check" style="color:var(--grn)"></i></div><div><div class="anim-cr-n">Date of birth</div><div class="anim-cr-s">DOB cross-verified</div></div></div><span class="bdg bg"><i class="ti ti-check"></i>Confirmed</span></div>
+              <div class="anim-cr" id="ndb-r4"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--grnL)"><i class="ti ti-id-badge" style="color:var(--grn)"></i></div><div><div class="anim-cr-n">Document validity</div><div class="anim-cr-s">Expiry date checked</div></div></div><span class="bdg bg"><i class="ti ti-check"></i>Valid 2029</span></div>
+            </div>
           </div>
           <div class="kp" id="kp5">
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;margin-bottom:12px">
-              <div style="width:36px;height:36px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-shield-check" style="color:#fff;font-size:17px"></i></div>
-              <div><div style="font-weight:600;font-size:12px;color:#14532D">AML &amp; PEP — Clear</div><div style="font-size:11px;color:#166534;margin-top:2px">Screened against OFAC, UN sanctions, GIABA watchlists</div></div>
+            <div class="proc-hdr" id="aml-hdr" style="background:var(--ambL);color:#92400E">
+              <span class="ldr" id="aml-sp" style="width:16px;height:16px;flex-shrink:0"></span>
+              <div style="flex:1"><div id="aml-title" style="font-size:12px;font-weight:600">AML &amp; PEP Screening…</div><div id="aml-sub" style="font-size:10px;font-weight:400;opacity:.8;margin-top:1px">Searching across 14 international watchlists</div></div>
+              <span class="lat-chip" id="aml-lat" style="display:none"></span>
             </div>
-            <div class="cki"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-list-search" style="color:var(--amb)"></i></div>AML blacklist</div><span class="bdg bg">No match</span></div>
-            <div class="cki"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-gavel" style="color:var(--amb)"></i></div>UN sanctions</div><span class="bdg bg">No match</span></div>
-            <div class="cki" style="border:none"><div class="cil"><div class="cic" style="background:var(--ambL)"><i class="ti ti-user-star" style="color:var(--amb)"></i></div>PEP status</div><span class="bdg bg">Not a PEP</span></div>
+            <div class="term" id="aml-term" style="height:60px;overflow:hidden"><span class="tcur"></span></div>
+            <div id="aml-results" style="display:none">
+              <div class="anim-cr" id="aml-r1"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--ambL)"><i class="ti ti-list-search" style="color:var(--amb)"></i></div><div><div class="anim-cr-n">AML / GIABA blacklist</div><div class="anim-cr-s">West African watchlist</div></div></div><span class="bdg bg">No match</span></div>
+              <div class="anim-cr" id="aml-r2"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--ambL)"><i class="ti ti-world" style="color:var(--amb)"></i></div><div><div class="anim-cr-n">OFAC sanctions</div><div class="anim-cr-s">US Treasury SDN list</div></div></div><span class="bdg bg">No match</span></div>
+              <div class="anim-cr" id="aml-r3"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--ambL)"><i class="ti ti-gavel" style="color:var(--amb)"></i></div><div><div class="anim-cr-n">UN sanctions list</div><div class="anim-cr-s">Security Council consolidated</div></div></div><span class="bdg bg">No match</span></div>
+              <div class="anim-cr" id="aml-r4"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--ambL)"><i class="ti ti-user-star" style="color:var(--amb)"></i></div><div><div class="anim-cr-n">PEP screening</div><div class="anim-cr-s">Global PEP database</div></div></div><span class="bdg bg">Not a PEP</span></div>
+              <div class="anim-cr" id="aml-r5"><div class="anim-cr-l"><div class="anim-cr-ic" style="background:var(--ambL)"><i class="ti ti-chart-bar" style="color:var(--amb)"></i></div><div><div class="anim-cr-n">Risk score</div><div class="anim-cr-s">Composite classification</div></div></div><span class="bdg bg">Low — 12/100</span></div>
+            </div>
           </div>
           <div class="kp" id="kp6">
-            <div style="text-align:center;padding:16px 0 12px">
-              <div style="width:52px;height:52px;border-radius:50%;background:var(--grnL);border:2px solid #86EFAC;display:flex;align-items:center;justify-content:center;margin:0 auto 10px"><i class="ti ti-circle-check" style="color:var(--grn);font-size:26px"></i></div>
-              <div style="font-size:16px;font-weight:600;margin-bottom:3px">KYC Approved</div>
-              <div style="font-size:12px;color:var(--tx2)">Reference: <span style="font-family:var(--m);background:var(--slL);padding:1px 6px;border-radius:3px">KYC-01125</span></div>
+            <div id="dec-processing" style="text-align:center;padding:16px 0 10px">
+              <span class="ldr" id="dec-sp" style="margin:0 auto 10px"></span>
+              <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px">Decision Engine calculating…</div>
+              <div style="font-size:10px;color:var(--tx3)">Aggregating all 5 verification check results</div>
+              <div class="term" id="dec-term" style="margin-top:10px;text-align:left;height:72px;overflow:hidden"><span class="tcur"></span></div>
             </div>
-            <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:13px">
-              <div class="cki" style="padding:8px 12px"><div class="cil"><div class="cic" style="background:var(--tealL)"><i class="ti ti-scan" style="color:var(--teal)"></i></div>OCR extraction</div><span class="bdg bt">97.1% confidence</span></div>
-              <div class="cki" style="padding:8px 12px"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-database" style="color:var(--grn)"></i></div>National Database</div><span class="bdg bg"><i class="ti ti-check"></i>Match</span></div>
-              <div class="cki" style="padding:8px 12px;border:none"><div class="cil"><div class="cic" style="background:var(--grnL)"><i class="ti ti-shield-check" style="color:var(--grn)"></i></div>AML / PEP</div><span class="bdg bg"><i class="ti ti-check"></i>Clear</span></div>
+            <div id="dec-result" style="display:none;animation:fadeIn .4s ease">
+              <div style="text-align:center;padding:10px 0 12px">
+                <div class="result-c pulse" style="background:var(--grnL);border:2px solid #86EFAC">
+                  <i class="ti ti-circle-check" style="color:var(--grn);font-size:28px"></i>
+                </div>
+                <div style="font-size:16px;font-weight:600;margin-bottom:3px">KYC Approved</div>
+                <div style="font-size:11px;color:var(--tx2)">All checks passed in <span id="dec-time" style="font-family:var(--m);font-weight:600;color:var(--teal)"></span> &middot; Ref: <span style="font-family:var(--m);background:var(--slL);padding:1px 6px;border-radius:3px">KYC-01125</span></div>
+              </div>
+              <div style="background:#F8FAFC;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:12px" id="dec-summary"></div>
+              <div style="display:flex;gap:8px"><button class="btn btn-t" onclick="downloadReport()"><i class="ti ti-download"></i>Download report</button><button class="btn btn-i" onclick="resetKyc()"><i class="ti ti-plus"></i>New KYC</button></div>
             </div>
-            <div style="display:flex;gap:8px"><button class="btn btn-t"><i class="ti ti-download"></i>Download report</button><button class="btn btn-i" onclick="resetKyc()"><i class="ti ti-plus"></i>New KYC</button></div>
           </div>
-          <div id="knav" style="display:flex;justify-content:space-between;padding-top:13px;margin-top:13px;border-top:1px solid var(--bd)">
+          </div><!-- /kp-scroll -->
+          <div id="knav" style="display:flex;justify-content:space-between;padding-top:13px;margin-top:13px;border-top:1px solid var(--bd);flex-shrink:0">
             <button class="btn" id="btnBack" onclick="kBack()" style="visibility:hidden"><i class="ti ti-arrow-left"></i>Back</button>
             <button class="btn btn-i" id="btnNext" onclick="kNext()">Continue <i class="ti ti-arrow-right"></i></button>
           </div>
@@ -418,21 +500,21 @@ tr:hover td{background:#F8FAFC}
       </div>
       <div>
         <div class="card cp" style="margin-bottom:11px">
-          <div class="sll">Checks queued</div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-database" style="font-size:13px;color:var(--teal)"></i>National ID Check API</div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-scan-eye" style="font-size:13px;color:var(--teal)"></i>Face Match &amp; Liveness</div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-shield" style="font-size:13px;color:var(--teal)"></i>AML / Blacklist API</div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-user-star" style="font-size:13px;color:var(--teal)"></i>PEP Screening API</div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)"><i class="ti ti-device-mobile-message" style="font-size:13px;color:var(--teal)"></i>OTP Verification</div>
+          <div class="sll">Verification pipeline</div>
+          <div id="pipeline">
+            <div class="pipe-row" id="p-ocr"><div class="pipe-row-l"><div class="pipe-row-ic"><i class="ti ti-scan" style="color:var(--tx3);font-size:12px"></i></div><span style="font-weight:500">OCR Engine</span></div><span id="ps-ocr" style="font-size:10px;color:var(--tx3)">Queued</span></div>
+            <div class="pipe-row" id="p-ndb"><div class="pipe-row-l"><div class="pipe-row-ic"><i class="ti ti-database" style="color:var(--tx3);font-size:12px"></i></div><span style="font-weight:500">National DB</span></div><span id="ps-ndb" style="font-size:10px;color:var(--tx3)">Queued</span></div>
+            <div class="pipe-row" id="p-aml"><div class="pipe-row-l"><div class="pipe-row-ic"><i class="ti ti-shield" style="color:var(--tx3);font-size:12px"></i></div><span style="font-weight:500">AML / PEP</span></div><span id="ps-aml" style="font-size:10px;color:var(--tx3)">Queued</span></div>
+            <div class="pipe-row" id="p-otp"><div class="pipe-row-l"><div class="pipe-row-ic"><i class="ti ti-device-mobile-message" style="color:var(--tx3);font-size:12px"></i></div><span style="font-weight:500">OTP Verify</span></div><span id="ps-otp" style="font-size:10px;color:var(--tx3)">Queued</span></div>
+            <div class="pipe-row" id="p-dec"><div class="pipe-row-l"><div class="pipe-row-ic"><i class="ti ti-trophy" style="color:var(--tx3);font-size:12px"></i></div><span style="font-weight:500">Decision Engine</span></div><span id="ps-dec" style="font-size:10px;color:var(--tx3)">Queued</span></div>
           </div>
         </div>
         <div class="card cp">
           <div class="sll">Processing SLA</div>
-          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">OCR</span><span>&lt; 500ms</span></div>
-          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">National DB</span><span>&lt; 350ms</span></div>
-          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">AML / PEP</span><span>&lt; 250ms</span></div>
-          <div class="ir" style="font-size:11px;border:none"><span class="ik" style="min-width:100px">Total</span><span style="font-weight:600;color:var(--teal)">&lt; 2.0s</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">OCR</span><span id="sla-ocr">&lt; 500ms</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">National DB</span><span id="sla-ndb">&lt; 350ms</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">AML / PEP</span><span id="sla-aml">&lt; 250ms</span></div>
+          <div class="ir" style="font-size:11px;border:none"><span class="ik" style="min-width:100px">Total</span><span id="sla-total" style="font-weight:600;color:var(--teal)">&lt; 2.0s</span></div>
         </div>
       </div>
     </div>
@@ -686,16 +768,299 @@ function renderReport(p,override){
 }
 renderReport('30d');
 
-// ── KYC flow ──
-let kSt=2,uped=false;
-function kNext(){if(kSt===2&&!uped){doUp();setTimeout(adK,1800);}else adK();}
+// ── KYC Animated Engine ──
+const _dl=ms=>new Promise(r=>setTimeout(r,ms));
+const _rnd=(lo,hi)=>Math.floor(Math.random()*(hi-lo+1))+lo;
+let kSt=2,uped=false,okNext=true;
+
+// Store real measured latencies
+const _timing={ocr:0,ndb:0,aml:0,total:0};
+
+// ── Download KYC Report ──
+function downloadReport(){
+  const ent=document.querySelector('#kp2 select')?.value||'Zenith Bank Nigeria';
+  const type=document.querySelectorAll('#kp2 select')[1]?.value||'Account opening';
+  const doctype=document.querySelectorAll('#kp2 select')[2]?.value||'National ID';
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+  const timeStr=now.toLocaleTimeString('en-GB',{hour12:false});
+  const html=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KYC Verification Report — KYC-01125</title>
+<style>
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#0F172A;margin:0;padding:0;background:#fff}
+  .page{max-width:700px;margin:0 auto;padding:40px 48px}
+  .header{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:24px;border-bottom:2px solid #0D9488;margin-bottom:28px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-ic{width:36px;height:36px;background:#0D9488;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700}
+  .logo-txt{font-size:17px;font-weight:700;color:#0F172A}
+  .logo-sub{font-size:11px;color:#64748B;margin-top:1px}
+  .meta{text-align:right;font-size:12px;color:#64748B}
+  .meta strong{display:block;font-size:13px;color:#0F172A;font-weight:600}
+  .badge-approved{display:inline-flex;align-items:center;gap:6px;background:#DCFCE7;color:#15803D;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid #86EFAC;margin-bottom:24px}
+  .badge-approved::before{content:'✓';font-size:15px}
+  .ref-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between}
+  .ref-box .ref-lbl{font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:.05em}
+  .ref-box .ref-val{font-size:15px;font-weight:700;color:#0F172A;font-family:'Courier New',monospace}
+  .section-title{font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px;padding-bottom:5px;border-bottom:1px solid #E2E8F0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{padding:9px 12px;border-bottom:1px solid #F1F5F9;vertical-align:top}
+  td:first-child{color:#475569;font-weight:500;width:42%}
+  td:last-child{color:#0F172A;font-weight:400}
+  .check-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:6px;margin-bottom:6px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12px}
+  .check-name{font-weight:600;color:#0F172A}
+  .check-sub{font-size:10px;color:#94A3B8;margin-top:1px}
+  .badge-pass{background:#DCFCE7;color:#15803D;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+  .timing{font-family:'Courier New',monospace;font-size:11px;color:#0D9488;font-weight:700}
+  .footer{margin-top:36px;padding-top:18px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;font-size:10px;color:#94A3B8}
+  .verdict{text-align:center;background:#DCFCE7;border:1px solid #86EFAC;border-radius:10px;padding:18px;margin:20px 0}
+  .verdict-label{font-size:22px;font-weight:700;color:#15803D;margin-bottom:4px}
+  .verdict-sub{font-size:12px;color:#166534}
+  @media print{.page{padding:20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-ic">&#x2713;</div>
+      <div><div class="logo-txt">eKYC Platform</div><div class="logo-sub">Identity Verification Report</div></div>
+    </div>
+    <div class="meta">
+      <strong>${dateStr}</strong>
+      ${timeStr} UTC<br>
+      Confidential
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-label">&#x2713; KYC APPROVED</div>
+    <div class="verdict-sub">All identity verification checks passed successfully</div>
+  </div>
+
+  <div class="ref-box">
+    <div><div class="ref-lbl">Reference number</div><div class="ref-val">KYC-01125</div></div>
+    <div style="text-align:right"><div class="ref-lbl">Enterprise</div><div style="font-size:13px;font-weight:600;color:#0F172A">${ent}</div></div>
+  </div>
+
+  <div class="section-title">Applicant details</div>
+  <table>
+    <tr><td>Full name</td><td>Amara Chisom Okafor</td></tr>
+    <tr><td>National ID number</td><td style="font-family:'Courier New',monospace">NGA-1988-74830921-6</td></tr>
+    <tr><td>Date of birth</td><td>22 April 1988</td></tr>
+    <tr><td>Nationality</td><td>Nigeria</td></tr>
+    <tr><td>Document type</td><td>${doctype}</td></tr>
+    <tr><td>Document expiry</td><td>15 March 2029</td></tr>
+    <tr><td>KYC type</td><td>${type}</td></tr>
+  </table>
+
+  <div class="section-title">Verification checks</div>
+  <div class="check-row">
+    <div><div class="check-name">OCR Extraction</div><div class="check-sub">Document text extracted and validated</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="timing">${_timing.ocr}ms</span><span class="badge-pass">PASS — 97.1%</span></div>
+  </div>
+  <div class="check-row">
+    <div><div class="check-name">National Database Check</div><div class="check-sub">Identity verified against NIMC registry</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="timing">${_timing.ndb}ms</span><span class="badge-pass">MATCH — 99.3%</span></div>
+  </div>
+  <div class="check-row">
+    <div><div class="check-name">AML / PEP Screening</div><div class="check-sub">Screened across 14 international watchlists</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="timing">${_timing.aml}ms</span><span class="badge-pass">CLEAR</span></div>
+  </div>
+  <div class="check-row">
+    <div><div class="check-name">OTP Verification</div><div class="check-sub">Mobile number confirmed via one-time password</div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="timing">—</span><span class="badge-pass">CONFIRMED</span></div>
+  </div>
+
+  <div class="section-title">Processing summary</div>
+  <table>
+    <tr><td>Total processing time</td><td style="font-family:'Courier New',monospace;font-weight:700;color:#0D9488">${(_timing.ocr+_timing.ndb+_timing.aml)/1000 < 1 ? ((_timing.ocr+_timing.ndb+_timing.aml)/1000).toFixed(3)+'s' : ((_timing.ocr+_timing.ndb+_timing.aml)/1000).toFixed(2)+'s'}</td></tr>
+    <tr><td>Decision</td><td style="color:#15803D;font-weight:700">APPROVED</td></tr>
+    <tr><td>Risk classification</td><td>Low — Score 12/100</td></tr>
+    <tr><td>Stored in Secure Vault</td><td>Yes — AES-256 encrypted</td></tr>
+    <tr><td>Webhook delivered</td><td>HTTP 200 OK</td></tr>
+    <tr><td>Verification timestamp</td><td>${dateStr} ${timeStr} UTC</td></tr>
+  </table>
+
+  <div class="footer">
+    <span>eKYC Platform &mdash; Automated Verification Report</span>
+    <span>Ref: KYC-01125 &mdash; ${dateStr}</span>
+  </div>
+</div>
+</body>
+</html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='KYC-01125-Report.html';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+function addLog(tid,cls,msg,ms=0){
+  return new Promise(res=>{setTimeout(()=>{
+    const t=document.getElementById(tid);if(!t)return res();
+    const cur=t.querySelector('.tcur');
+    const ts=new Date().toLocaleTimeString('en-GB',{hour12:false});
+    const ln=document.createElement('div');ln.className='tln';
+    ln.innerHTML=`<span class="t-ts">[${ts}]</span> <span class="${cls}">${msg}</span>`;
+    if(cur)t.insertBefore(ln,cur);else t.appendChild(ln);
+    t.scrollTop=t.scrollHeight;res();
+  },ms);});
+}
+function typeText(el,txt,spd=18){return new Promise(res=>{let i=0;el.textContent='';const iv=setInterval(()=>{if(i<txt.length)el.textContent+=txt[i++];else{clearInterval(iv);res();}},spd);});}
+function setPipe(id,state,label=''){
+  const row=document.getElementById('p-'+id);const st=document.getElementById('ps-'+id);
+  if(!row||!st)return;row.classList.remove('run','ok');
+  if(state==='run'){row.classList.add('run');st.innerHTML=`<span class="ldr" style="width:11px;height:11px;display:inline-block;vertical-align:middle"></span>&nbsp;<span style="color:var(--ind);font-size:10px">Running…</span>`;}
+  else if(state==='ok'){row.classList.add('ok');st.innerHTML=`<span style="color:var(--grn);font-weight:600;font-size:11px">✓ ${label}</span>`;}
+}
+function setSLA(id,val){const el=document.getElementById('sla-'+id);if(el){el.textContent=val;el.style.color='var(--teal)';el.style.fontFamily='var(--m)';el.style.fontWeight='600';}}
+
+async function runOCR(){
+  const _t0=Date.now();
+  setPipe('ocr','run');
+  await addLog('ocr-term','t-info','OCR engine — scanning document…');
+  await addLog('ocr-term','t-dim','Preprocessing, detecting text zones…',80);
+  await addLog('ocr-term','t-ok','MRZ extracted — checksum VALID — 97.1%',220);
+  await _dl(260);
+  document.getElementById('ocr-conf').style.display='block';
+  let c=0;const ci=setInterval(()=>{c=Math.min(c+20,97);document.getElementById('conf-pct').textContent=c+'%';document.getElementById('conf-fill').style.width=c+'%';if(c>=97)clearInterval(ci);},8);
+  const flds=[['of-name','ov-name','Amara Chisom Okafor'],['of-id','ov-id','NGA-1988-74830921-6'],['of-dob','ov-dob','22 April 1988'],['of-nat','ov-nat','Nigeria'],['of-exp','ov-exp','15 March 2029']];
+  for(const [fid,vid,val] of flds){
+    await _dl(60);
+    document.getElementById(fid).classList.add('show');
+    document.getElementById(vid).textContent=val;
+  }
+  await _dl(80);
+  await addLog('ocr-term','t-ok','All fields extracted and validated',0);
+  document.getElementById('ocr-hint').style.display='block';
+  const hdr=document.getElementById('ocr-hdr');hdr.style.background='var(--grnL)';hdr.style.color='#14532D';
+  document.getElementById('ocr-sp').style.display='none';
+  document.getElementById('ocr-title').textContent='OCR Engine \u2014 Complete';
+  document.getElementById('ocr-sub').textContent='All fields extracted and validated';
+  const lat=Date.now()-_t0;_timing.ocr=lat;const lc=document.getElementById('ocr-lat');lc.textContent=lat+'ms';lc.style.display='';
+  document.getElementById('ocr-term').querySelector('.tcur').style.display='none';
+  setSLA('ocr',lat+'ms');setPipe('ocr','ok',lat+'ms');
+  okNext=true;document.getElementById('btnNext').disabled=false;document.getElementById('btnNext').style.opacity='1';
+}
+
+async function runNDB(){
+  const _t0=Date.now();
+  setPipe('ndb','run');
+  ['ndb-r1','ndb-r2','ndb-r3','ndb-r4'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.opacity='0';});
+  document.getElementById('ndb-results').style.display='none';
+  await addLog('ndb-term','t-info','Connecting to NIMC registry — TLS 1.3…');
+  await addLog('ndb-term','t-ok','Record found — citizen status: ACTIVE',180);
+  await addLog('ndb-term','t-ok','Name + DOB: EXACT match — 99.3%',360);
+  await _dl(400);
+  document.getElementById('ndb-results').style.display='block';
+  for(const id of['ndb-r1','ndb-r2','ndb-r3','ndb-r4']){
+    await _dl(60);const el=document.getElementById(id);
+    if(el){el.classList.add('show','ok');el.style.opacity='1';}
+  }
+  const lat=Date.now()-_t0;_timing.ndb=lat;
+  const hdr=document.getElementById('ndb-hdr');hdr.style.background='var(--grnL)';hdr.style.color='#14532D';
+  document.getElementById('ndb-sp').style.display='none';
+  document.getElementById('ndb-title').textContent='National Database \u2014 Verified';
+  document.getElementById('ndb-sub').textContent='Identity confirmed against official records';
+  const lc=document.getElementById('ndb-lat');lc.textContent=lat+'ms';lc.style.display='';
+  document.getElementById('ndb-term').querySelector('.tcur').style.display='none';
+  setSLA('ndb',lat+'ms');setPipe('ndb','ok',lat+'ms');
+  okNext=true;document.getElementById('btnNext').disabled=false;document.getElementById('btnNext').style.opacity='1';
+}
+
+async function runAML(){
+  const _t0=Date.now();
+  setPipe('aml','run');
+  ['aml-r1','aml-r2','aml-r3','aml-r4','aml-r5'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.opacity='0';});
+  document.getElementById('aml-results').style.display='none';
+  await addLog('aml-term','t-info','Screening against 14 international watchlists…');
+  await addLog('aml-term','t-dim','GIABA · OFAC · UN · EU · HMT · INTERPOL · CBN…',150);
+  await addLog('aml-term','t-ok','No matches — PEP: NOT CLASSIFIED — Risk: 12/100 LOW',400);
+  await _dl(440);
+  document.getElementById('aml-results').style.display='block';
+  for(const id of['aml-r1','aml-r2','aml-r3','aml-r4','aml-r5']){
+    await _dl(55);const el=document.getElementById(id);
+    if(el){el.classList.add('show','ok');el.style.opacity='1';}
+  }
+  const lat=Date.now()-_t0;_timing.aml=lat;
+  const hdr=document.getElementById('aml-hdr');hdr.style.background='var(--grnL)';hdr.style.color='#14532D';
+  document.getElementById('aml-sp').style.display='none';
+  document.getElementById('aml-title').textContent='AML & PEP — Clear';
+  document.getElementById('aml-sub').textContent='No matches across all watchlists';
+  const lc=document.getElementById('aml-lat');lc.textContent=lat+'ms';lc.style.display='';
+  document.getElementById('aml-term').querySelector('.tcur').style.display='none';
+  setSLA('aml',lat+'ms');setPipe('aml','ok',lat+'ms');setPipe('otp','ok','Verified');
+  okNext=true;document.getElementById('btnNext').disabled=false;document.getElementById('btnNext').style.opacity='1';
+}
+
+async function runDecision(){
+  setPipe('dec','run');
+  await addLog('dec-term','t-info','Decision Engine v4.1 — aggregating results…');
+  await addLog('dec-term','t-ok','OCR \u2713 · National DB \u2713 · AML/PEP \u2713 · OTP \u2713',200);
+  await addLog('dec-term','t-ok','DECISION: APPROVED — Stored · Webhook HTTP 200',420);
+  await _dl(480);
+  const totalMs=_timing.ocr+_timing.ndb+_timing.aml;_timing.total=totalMs;
+  document.getElementById('dec-time').textContent=(totalMs/1000).toFixed(2)+'s';
+  setSLA('total',(totalMs/1000).toFixed(2)+'s');setPipe('dec','ok','Approved');
+  const items=[
+    {ic:'ti-scan',bg:'var(--tealL)',c:'var(--teal)',label:'OCR extraction',val:`<span class="bdg bt">${_timing.ocr}ms — 97.1% confidence</span>`},
+    {ic:'ti-database',bg:'var(--grnL)',c:'var(--grn)',label:'National Database',val:`<span class="bdg bg"><i class="ti ti-check"></i>Match — ${_timing.ndb}ms</span>`},
+    {ic:'ti-shield-check',bg:'var(--grnL)',c:'var(--grn)',label:'AML / Blacklist',val:`<span class="bdg bg"><i class="ti ti-check"></i>Clear — ${_timing.aml}ms</span>`},
+    {ic:'ti-user-star',bg:'var(--grnL)',c:'var(--grn)',label:'PEP screening',val:'<span class="bdg bg"><i class="ti ti-check"></i>Not a PEP</span>'},
+    {ic:'ti-trophy',bg:'var(--grnL)',c:'var(--grn)',label:'Overall decision',val:'<span class="bdg bg" style="font-size:11px;padding:4px 11px"><i class="ti ti-check"></i>Approved</span>'},
+  ];
+  document.getElementById('dec-summary').innerHTML=items.map((it,i)=>`<div class="dec-row" style="animation-delay:${i*80}ms"><div style="display:flex;align-items:center;gap:8px"><div style="width:24px;height:24px;border-radius:5px;background:${it.bg};display:flex;align-items:center;justify-content:center"><i class="ti ${it.ic}" style="color:${it.c};font-size:12px"></i></div><span style="font-size:12px;font-weight:500">${it.label}</span></div>${it.val}</div>`).join('');
+  await _dl(150);
+  document.getElementById('dec-processing').style.display='none';
+  document.getElementById('dec-result').style.display='block';
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('btnBack').style.visibility='hidden';
+}
+
+function kNext(){
+  if(!okNext)return;
+  if(kSt===2&&!uped){doUp();setTimeout(()=>adK(),1800);}else adK();
+}
 function kBack(){if(kSt<=2)return;document.getElementById('kp'+kSt).classList.remove('on');kSt--;document.getElementById('kp'+kSt).classList.add('on');updK();}
-function adK(){if(kSt>=6)return;document.getElementById('kp'+kSt).classList.remove('on');kSt++;document.getElementById('kp'+kSt).classList.add('on');updK();}
+async function adK(){
+  if(kSt>=6)return;
+  document.getElementById('kp'+kSt).classList.remove('on');kSt++;
+  document.getElementById('kp'+kSt).classList.add('on');updK();
+  if(kSt>=3&&kSt<=6){
+    okNext=false;document.getElementById('btnNext').disabled=true;document.getElementById('btnNext').style.opacity='.45';
+    await _dl(150);
+    if(kSt===3)runOCR();else if(kSt===4)runNDB();else if(kSt===5)runAML();else if(kSt===6)runDecision();
+  }
+}
 function updK(){
   for(let i=2;i<=6;i++){const s=document.getElementById('st'+i);if(!s)continue;s.classList.remove('done','cur');if(i<kSt){s.classList.add('done');s.querySelector('.sc').innerHTML='<i class="ti ti-check" style="font-size:10px"></i>';}else if(i===kSt){s.classList.add('cur');s.querySelector('.sc').textContent=i;}else s.querySelector('.sc').textContent=i;}
   document.getElementById('btnBack').style.visibility=kSt>2?'visible':'hidden';
   document.getElementById('btnNext').style.display=kSt===6?'none':'';
 }
-function resetKyc(){document.getElementById('kp'+kSt).classList.remove('on');kSt=2;uped=false;document.getElementById('kp2').classList.add('on');document.getElementById('uprog').style.display='none';const uz=document.getElementById('uzone');uz.classList.remove('done');document.getElementById('uico').className='ti ti-cloud-upload';document.getElementById('utxt').textContent='Click to upload or drag & drop';document.getElementById('btnNext').style.display='';updK();}
+function resetKyc(){
+  _timing.ocr=0;_timing.ndb=0;_timing.aml=0;_timing.total=0;
+  document.getElementById('kp'+kSt).classList.remove('on');kSt=2;uped=false;okNext=true;
+  document.getElementById('kp2').classList.add('on');
+  document.getElementById('uprog').style.display='none';
+  const uz=document.getElementById('uzone');uz.classList.remove('done');
+  document.getElementById('uico').className='ti ti-cloud-upload';
+  document.getElementById('utxt').textContent='Click to upload or drag & drop';
+  document.getElementById('btnNext').style.display='';document.getElementById('btnNext').disabled=false;document.getElementById('btnNext').style.opacity='1';
+  ['ocr','ndb','aml','dec'].forEach(tid=>{const t=document.getElementById(tid+'-term');if(t)t.innerHTML='<span class="tcur"></span>';});
+  const oh=document.getElementById('ocr-hdr');oh.style.background='var(--indL)';oh.style.color='var(--indD)';document.getElementById('ocr-sp').style.display='';document.getElementById('ocr-lat').style.display='none';document.getElementById('ocr-title').textContent='OCR Engine — Scanning document…';document.getElementById('ocr-sub').textContent='Detecting text regions and extracting fields';document.getElementById('ocr-conf').style.display='none';document.getElementById('conf-pct').textContent='0%';document.getElementById('conf-fill').style.width='0';document.getElementById('ocr-hint').style.display='none';
+  ['of-name','of-id','of-dob','of-nat','of-exp'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('show');});['ov-name','ov-id','ov-dob','ov-nat','ov-exp'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
+  const nh=document.getElementById('ndb-hdr');nh.style.background='#EFF6FF';nh.style.color='#1D4ED8';document.getElementById('ndb-sp').style.display='';document.getElementById('ndb-lat').style.display='none';document.getElementById('ndb-title').textContent='Querying National Database…';document.getElementById('ndb-sub').textContent='Connecting to government identity registry';document.getElementById('ndb-results').style.display='none';
+  const ah=document.getElementById('aml-hdr');ah.style.background='var(--ambL)';ah.style.color='#92400E';document.getElementById('aml-sp').style.display='';document.getElementById('aml-lat').style.display='none';document.getElementById('aml-title').textContent='AML & PEP Screening…';document.getElementById('aml-sub').textContent='Searching across 14 international watchlists';document.getElementById('aml-results').style.display='none';
+  document.getElementById('dec-processing').style.display='block';document.getElementById('dec-result').style.display='none';document.getElementById('dec-sp').style.display='block';
+  ['ocr','ndb','aml','otp','dec'].forEach(id=>{const r=document.getElementById('p-'+id);const s=document.getElementById('ps-'+id);if(r)r.classList.remove('run','ok');if(s)s.innerHTML=`<span style="font-size:10px;color:var(--tx3)">Queued</span>`;});
+  ['ocr','ndb','aml'].forEach(id=>{const el=document.getElementById('sla-'+id);if(el){el.style.color='';el.style.fontFamily='';el.style.fontWeight='';el.textContent=id==='ocr'?'< 500ms':id==='ndb'?'< 350ms':'< 250ms';}});
+  const st=document.getElementById('sla-total');if(st){st.textContent='< 2.0s';st.style.color='var(--teal)';st.style.fontFamily='';st.style.fontWeight='';}
+  updK();
+}
 function doUp(){if(uped)return;document.getElementById('uprog').style.display='block';document.getElementById('utxt').textContent='Uploading national_id_front.jpg…';let p=0;const iv=setInterval(()=>{p=Math.min(p+Math.floor(Math.random()*16)+5,100);document.getElementById('pb').style.width=p+'%';document.getElementById('upct').textContent=p+'%';if(p>=100){clearInterval(iv);uped=true;document.getElementById('uzone').classList.add('done');document.getElementById('uico').className='ti ti-file-check';document.getElementById('utxt').textContent='national_id_front.jpg — uploaded';}},110);}
+
 </script>
