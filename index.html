@@ -216,6 +216,32 @@ tr:hover td{background:#F8FAFC}
 /* Decision summary */
 .dec-row{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-bottom:1px solid #F1F5F9;font-size:12px;animation:slideUp .25s ease both}
 .dec-row:last-child{border-bottom:none}
+/* ── Decision Rules ── */
+.rule-card{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:13px 15px;margin-bottom:10px}
+.rule-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rule-title{font-size:12px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:7px}
+.rb-auto{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:#EFF6FF;color:#1D4ED8}
+.rb-manual{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ambL);color:#B45309}
+.rb-block{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--redL);color:#B91C1C}
+.rule-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12px}
+.rule-row:last-child{border-bottom:none}
+.rule-lbl{color:var(--tx2);font-weight:500;min-width:190px;flex-shrink:0}
+.rule-val input[type=number],.rule-val select{padding:5px 8px;border:1px solid var(--bd);border-radius:6px;font-size:12px;font-family:var(--f);color:var(--tx);background:#fff;width:120px}
+.rule-val input[type=range]{width:160px;accent-color:var(--teal);vertical-align:middle}
+.rule-val .rv-disp{font-family:var(--m);font-size:11px;color:var(--teal);font-weight:600;margin-left:6px}
+.otg{display:flex;gap:6px}
+.otg button{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--tx2);font-family:var(--f)}
+.otg button.sel-a{background:var(--grnL);color:#15803D;border-color:#86EFAC}
+.otg button.sel-r{background:var(--ambL);color:#B45309;border-color:#FDE68A}
+.otg button.sel-x{background:var(--redL);color:#B91C1C;border-color:#FECACA}
+.fired-rule{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:7px;margin-bottom:6px;border:1px solid var(--bd);font-size:12px;animation:slideUp .25s ease both}
+.fired-rule:last-child{margin-bottom:0}
+.fired-rule.pass{background:var(--grnL);border-color:#BBF7D0}
+.fired-rule.warn{background:var(--ambL);border-color:#FDE68A}
+.fired-rule.fail{background:var(--redL);border-color:#FECACA}
+.fr-ic{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.fr-name{font-weight:600;color:var(--tx);margin-bottom:1px}
+.fr-detail{font-size:10px;color:var(--tx2)}
 </style>
 
 <div class="app">
@@ -239,6 +265,7 @@ tr:hover td{background:#F8FAFC}
     <button class="ni" onclick="nav('audit',this)"><i class="ti ti-file-description"></i>Audit logs</button>
     <div class="ng">System</div>
     <button class="ni" onclick="nav('settings',this)"><i class="ti ti-adjustments-horizontal"></i>Settings</button>
+    <button class="ni" onclick="nav('decision-rules',this)"><i class="ti ti-list-check"></i>Decision rules</button>
     <button class="ni" onclick="nav('api-keys',this)"><i class="ti ti-api"></i>API keys</button>
   </nav>
   <div class="sfooter">
@@ -311,14 +338,14 @@ tr:hover td{background:#F8FAFC}
     <div class="card"><div class="tw"><table>
       <thead><tr><th>Enterprise</th><th>Country</th><th>Sector</th><th>Model</th><th>KYC count</th><th>Status</th><th>Created</th><th></th></tr></thead>
       <tbody>
-        <tr><td><div style="font-weight:600">Zenith Bank Nigeria</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zenith-bank-ng</div></td><td>Nigeria</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>7,842</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 8, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">MTN Ghana</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">mtn-ghana</div></td><td>Ghana</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>5,219</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 22, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">Equity Bank Kenya</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">equity-bank-ke</div></td><td>Kenya</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>3,104</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Feb 14, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">LAPO Microfinance</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">lapo-mfi-ng</div></td><td>Nigeria</td><td><span class="bdg bb">Microfinance</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,988</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 3, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">ZB Bank Zimbabwe</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zb-bank-zw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,124</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 18, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">Econet Wireless Zimbabwe</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">econet-zw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>874</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Apr 2, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">Ghana Police Service</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">ghana-police</div></td><td>Ghana</td><td><span class="bdg bb">Government</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,341</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 20, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
-        <tr><td><div style="font-weight:600">Sanlam Kenya Insurance</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">sanlam-ke</div></td><td>Kenya</td><td><span class="bdg bb">Insurance</span></td><td><span class="bdg bs">Check Status</span></td><td>512</td><td><span class="bdg ba"><i class="ti ti-point-filled"></i>Pending</span></td><td style="color:var(--tx3)">May 9, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">National Commercial Bank</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">natl-comm-bank</div></td><td>Zimbabwe</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>7,842</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 8, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Zimbabwe Telecom Services</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zim-telecom-svc</div></td><td>Zimbabwe</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>5,219</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Jan 22, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Peoples Savings Bank</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">peoples-sav-bank</div></td><td>Zimbabwe</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>3,104</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Feb 14, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Community Microfinance Ltd</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">comm-mfi-zw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Microfinance</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,988</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 3, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Zimbabwe Building Society</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zim-build-soc</div></td><td>Zimbabwe</td><td><span class="bdg bb">Banking</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,124</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 18, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">National Wireless Network</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">natl-wireless-nw</div></td><td>Zimbabwe</td><td><span class="bdg bb">Telecom</span></td><td><span class="bdg bs">Check Status</span></td><td>874</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Apr 2, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Zimbabwe Republic Police</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">zim-republic-pol</div></td><td>Zimbabwe</td><td><span class="bdg bb">Government</span></td><td><span class="bdg bt">Admin Panel</span></td><td>1,341</td><td><span class="bdg bg"><i class="ti ti-point-filled"></i>Active</span></td><td style="color:var(--tx3)">Mar 20, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
+        <tr><td><div style="font-weight:600">Premier Life Insurance</div><div style="font-size:10px;color:var(--tx3);font-family:var(--m)">premier-life-ins</div></td><td>Zimbabwe</td><td><span class="bdg bb">Insurance</span></td><td><span class="bdg bs">Check Status</span></td><td>512</td><td><span class="bdg ba"><i class="ti ti-point-filled"></i>Pending</span></td><td style="color:var(--tx3)">May 9, 2025</td><td><button class="btn btn-sm">View</button></td></tr>
       </tbody>
     </table></div></div>
   </div>
@@ -329,8 +356,8 @@ tr:hover td{background:#F8FAFC}
       <div>
         <div class="card cp" style="margin-bottom:12px">
           <div class="sll">Enterprise details</div>
-          <div class="fr"><div class="fg"><label>Legal entity name *</label><input type="text" placeholder="e.g. Zenith Bank Nigeria Ltd"></div><div class="fg"><label>Short identifier *</label><input type="text" placeholder="e.g. zenith-bank-ng"><span class="hint">Used in API calls and references</span></div></div>
-          <div class="fr"><div class="fg"><label>Industry sector *</label><select><option value="">Select sector…</option><option>Banking</option><option>Telecom</option><option>Microfinance</option><option>Government</option><option>Insurance</option><option>Fintech</option></select></div><div class="fg"><label>Country *</label><select><option value="">Select country…</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Zimbabwe</option><option>South Africa</option><option>Ethiopia</option><option>Tanzania</option><option>Uganda</option><option>Senegal</option><option>Côte d'Ivoire</option></select></div></div>
+          <div class="fr"><div class="fg"><label>Legal entity name *</label><input type="text" placeholder="e.g. Zimbabwe Commercial Bank Ltd"></div><div class="fg"><label>Short identifier *</label><input type="text" placeholder="e.g. zim-comm-bank"><span class="hint">Used in API calls and references</span></div></div>
+          <div class="fr"><div class="fg"><label>Industry sector *</label><select><option value="">Select sector…</option><option>Banking</option><option>Telecom</option><option>Microfinance</option><option>Government</option><option>Insurance</option><option>Fintech</option></select></div><div class="fg"><label>Country *</label><select><option value="Zimbabwe">Zimbabwe</option></select></div></div>
           <div class="fr"><div class="fg"><label>Contact name *</label><input type="text" placeholder="Full name"></div><div class="fg"><label>Contact email *</label><input type="email" placeholder="contact@enterprise.com"></div></div>
           <div class="fg"><label>Registered address</label><textarea rows="2" placeholder="Street, city, country"></textarea></div>
           <div class="sll">Operating model *</div>
@@ -367,7 +394,7 @@ tr:hover td{background:#F8FAFC}
         <div class="card cp">
           <div class="sll">Supported countries</div>
           <div style="display:flex;flex-wrap:wrap;gap:5px">
-            <span class="bdg bt">Nigeria</span><span class="bdg bt">Ghana</span><span class="bdg bt">Kenya</span><span class="bdg bt">Zimbabwe</span><span class="bdg bt">S. Africa</span><span class="bdg bt">Ethiopia</span><span class="bdg bt">Tanzania</span><span class="bdg bt">Uganda</span><span class="bdg bt">Senegal</span>
+            <span class="bdg bt">Zimbabwe</span>
           </div>
         </div>
       </div>
@@ -379,16 +406,16 @@ tr:hover td{background:#F8FAFC}
     <div class="fb">
       <input type="text" id="kf-search" placeholder="Search name, reference, ID…" oninput="filterKyc()" style="min-width:190px">
       <select id="kf-status" onchange="filterKyc()"><option value="">All statuses</option><option>Approved</option><option>Pending</option><option>Failed</option></select>
-      <select id="kf-ent" onchange="filterKyc()"><option value="">All enterprises</option><option>Zenith Bank Nigeria</option><option>MTN Ghana</option><option>Equity Bank Kenya</option><option>LAPO Microfinance</option><option>ZB Bank Zimbabwe</option><option>Econet Wireless Zimbabwe</option><option>Ghana Police Service</option><option>Sanlam Kenya</option></select>
+      <select id="kf-ent" onchange="filterKyc()"><option value="">All enterprises</option><option>National Commercial Bank</option><option>Zimbabwe Telecom Services</option><option>Peoples Savings Bank</option><option>Community Microfinance Ltd</option><option>Zimbabwe Building Society</option><option>National Wireless Network</option><option>Zimbabwe Republic Police</option><option>Premier Life Insurance</option></select>
       <select id="kf-type" onchange="filterKyc()"><option value="">All types</option><option>Account opening</option><option>SIM registration</option><option>Loan onboarding</option><option>Biometric enrolment</option><option>KYC refresh</option></select>
-      <select id="kf-country" onchange="filterKyc()"><option value="">All countries</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Zimbabwe</option></select>
+      <select id="kf-country" onchange="filterKyc()" style="display:none"><option value="">Zimbabwe</option><option>Zimbabwe</option></select>
       <div class="sp"></div>
       <span id="kyc-count" style="font-size:12px;color:var(--tx3);font-weight:500"></span>
       <button class="btn"><i class="ti ti-download"></i>Export</button>
       <button class="btn btn-t" onclick="nav('kyc-flow',null)"><i class="ti ti-plus"></i>New KYC</button>
     </div>
     <div class="card"><div class="tw"><table>
-      <thead><tr><th>Reference</th><th>Enterprise</th><th>Applicant</th><th>Country</th><th>Type</th><th>OCR</th><th>National DB</th><th>AML/PEP</th><th>Status</th><th>Date</th><th></th></tr></thead>
+      <thead><tr><th>Reference</th><th>Enterprise</th><th>Applicant</th><th>Type</th><th>OCR</th><th>National DB</th><th>AML/PEP</th><th>Status</th><th>Date</th><th></th></tr></thead>
       <tbody id="kyc-tbody"></tbody>
     </table></div></div>
   </div>
@@ -409,11 +436,11 @@ tr:hover td{background:#F8FAFC}
           <div id="kp-scroll" style="flex:1;overflow-y:auto;min-height:0;max-height:360px;padding-right:2px">
           <div class="kp on" id="kp2">
             <div class="fr" style="margin-bottom:11px">
-              <div class="fg"><label>Enterprise *</label><select><option>Zenith Bank Nigeria</option><option>MTN Ghana</option><option>Equity Bank Kenya</option><option>LAPO Microfinance</option><option>ZB Bank Zimbabwe</option><option>Ghana Police Service</option></select></div>
+              <div class="fg"><label>Enterprise *</label><select><option>National Commercial Bank</option><option>Zimbabwe Telecom Services</option><option>Peoples Savings Bank</option><option>Community Microfinance Ltd</option><option>Zimbabwe Building Society</option><option>Zimbabwe Republic Police</option></select></div>
               <div class="fg"><label>KYC type *</label><select><option>Account opening</option><option>SIM registration</option><option>Loan onboarding</option><option>Biometric enrolment</option><option>KYC refresh</option></select></div>
             </div>
             <div class="fr" style="margin-bottom:11px">
-              <div class="fg"><label>Applicant full name *</label><input type="text" placeholder="As on document"></div>
+              <div class="fg"><label>Applicant full name *</label><input type="text" id="inp-applicant" placeholder="As on document"></div>
               <div class="fg"><label>Document type *</label><select><option>National ID</option><option>Passport</option><option>Driver's licence</option><option>Voter's card</option></select></div>
             </div>
             <div class="uz" id="uzone" onclick="doUp()">
@@ -516,6 +543,20 @@ tr:hover td{background:#F8FAFC}
           <div class="ir" style="font-size:11px"><span class="ik" style="min-width:100px">AML / PEP</span><span id="sla-aml">&lt; 250ms</span></div>
           <div class="ir" style="font-size:11px;border:none"><span class="ik" style="min-width:100px">Total</span><span id="sla-total" style="font-weight:600;color:var(--teal)">&lt; 2.0s</span></div>
         </div>
+
+        <!-- Active Decision Rules Summary -->
+        <div class="card cp" style="margin-top:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+            <div class="sll" style="margin:0;border:none;padding:0">Active decision rules</div>
+            <button class="btn btn-sm btn-gh" onclick="nav('decision-rules',null)" style="font-size:10px;padding:2px 7px"><i class="ti ti-settings" style="font-size:11px"></i>Configure</button>
+          </div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:130px;font-size:10px">AML/PEP match</span><span class="bdg br" style="font-size:10px">Auto reject</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:130px;font-size:10px">DB mismatch</span><span class="bdg br" style="font-size:10px">Auto reject</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:130px;font-size:10px">OCR below <span id="kyc-ocr-thresh">85%</span></span><span class="bdg ba" style="font-size:10px">Manual review</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:130px;font-size:10px">Risk above <span id="kyc-risk-rev">40</span></span><span class="bdg ba" style="font-size:10px">Manual review</span></div>
+          <div class="ir" style="font-size:11px"><span class="ik" style="min-width:130px;font-size:10px">Risk above <span id="kyc-risk-rej">75</span></span><span class="bdg br" style="font-size:10px">Auto reject</span></div>
+          <div class="ir" style="font-size:11px;border:none"><span class="ik" style="min-width:130px;font-size:10px">All checks pass</span><span class="bdg bg" style="font-size:10px">Auto approve</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -568,14 +609,14 @@ tr:hover td{background:#F8FAFC}
       <button class="btn"><i class="ti ti-download"></i>Export log</button>
     </div>
     <div class="card cp">
-      <div class="le"><div class="lt">09:18:44</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: Zenith Bank Nigeria · Actor: System · Applicant: Amara Okafor · All 5 checks passed</div><span class="lrf">KYC-01104</span></div></div>
-      <div class="le"><div class="lt">09:14:21</div><div class="lic" style="background:var(--indL)"><i class="ti ti-upload" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">Document uploaded</div><div class="ldt">Enterprise: Zenith Bank Nigeria · Actor: agent@zenithbank.ng · File: national_id_front.jpg · OCR: 97.1%</div><span class="lrf">KYC-01104</span></div></div>
-      <div class="le"><div class="lt">09:07:33</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: MTN Ghana · Applicant: Kofi Mensah Asante · SIM registration completed</div><span class="lrf">KYC-01103</span></div></div>
-      <div class="le"><div class="lt">09:01:05</div><div class="lic" style="background:var(--ambL)"><i class="ti ti-flag" style="color:var(--amb);font-size:13px"></i></div><div><div class="lev">KYC flagged for manual review</div><div class="ldt">Enterprise: LAPO Microfinance · Reason: GIABA watchlist partial name match · Applicant: Fatou Diallo</div><span class="lrf">KYC-01102</span></div></div>
-      <div class="le"><div class="lt">08:54:18</div><div class="lic" style="background:var(--redL)"><i class="ti ti-circle-x" style="color:var(--red);font-size:13px"></i></div><div><div class="lev">KYC failed</div><div class="ldt">Enterprise: Equity Bank Kenya · Reason: National DB mismatch · Applicant: Wanjiru Kamau</div><span class="lrf">KYC-01101</span></div></div>
-      <div class="le"><div class="lt">08:43:52</div><div class="lic" style="background:var(--indL)"><i class="ti ti-key" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">API key rotated</div><div class="ldt">Enterprise: MTN Ghana · Actor: Platform Admin · Old key revoked, new key issued</div></div></div>
+      <div class="le"><div class="lt">09:18:44</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: National Commercial Bank · Actor: System · Applicant: Tendai Moyo · All 5 checks passed</div><span class="lrf">KYC-01104</span></div></div>
+      <div class="le"><div class="lt">09:14:21</div><div class="lic" style="background:var(--indL)"><i class="ti ti-upload" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">Document uploaded</div><div class="ldt">Enterprise: National Commercial Bank · Actor: agent@natcommbank.zw · File: national_id_front.jpg · OCR: 97.1%</div><span class="lrf">KYC-01104</span></div></div>
+      <div class="le"><div class="lt">09:07:33</div><div class="lic" style="background:var(--grnL)"><i class="ti ti-circle-check" style="color:var(--grn);font-size:13px"></i></div><div><div class="lev">KYC approved</div><div class="ldt">Enterprise: Zimbabwe Telecom Services · Applicant: Farai Ncube · SIM registration completed</div><span class="lrf">KYC-01103</span></div></div>
+      <div class="le"><div class="lt">09:01:05</div><div class="lic" style="background:var(--ambL)"><i class="ti ti-flag" style="color:var(--amb);font-size:13px"></i></div><div><div class="lev">KYC flagged for manual review</div><div class="ldt">Enterprise: Community Microfinance Ltd · Reason: GIABA watchlist partial name match · Applicant: Rudo Dube</div><span class="lrf">KYC-01102</span></div></div>
+      <div class="le"><div class="lt">08:54:18</div><div class="lic" style="background:var(--redL)"><i class="ti ti-circle-x" style="color:var(--red);font-size:13px"></i></div><div><div class="lev">KYC failed</div><div class="ldt">Enterprise: Peoples Savings Bank · Reason: National DB mismatch · Applicant: Simbarashe Mhlanga</div><span class="lrf">KYC-01101</span></div></div>
+      <div class="le"><div class="lt">08:43:52</div><div class="lic" style="background:var(--indL)"><i class="ti ti-key" style="color:var(--ind);font-size:13px"></i></div><div><div class="lev">API key rotated</div><div class="ldt">Enterprise: Zimbabwe Telecom Services · Actor: Platform Admin · Old key revoked, new key issued</div></div></div>
       <div class="le"><div class="lt">08:30:17</div><div class="lic" style="background:var(--slL)"><i class="ti ti-login" style="color:var(--sl);font-size:13px"></i></div><div><div class="lev">Admin login</div><div class="ldt">Actor: Platform Admin · IP: 197.210.x.x · MFA: verified</div></div></div>
-      <div class="le" style="border:none"><div class="lt">07:58:44</div><div class="lic" style="background:var(--tealL)"><i class="ti ti-building" style="color:var(--teal);font-size:13px"></i></div><div><div class="lev">Enterprise created</div><div class="ldt">ZB Bank Zimbabwe onboarded · Model: Admin Panel · API key issued</div></div></div>
+      <div class="le" style="border:none"><div class="lt">07:58:44</div><div class="lic" style="background:var(--tealL)"><i class="ti ti-building" style="color:var(--teal);font-size:13px"></i></div><div><div class="lev">Enterprise created</div><div class="ldt">Zimbabwe Building Society onboarded · Model: Admin Panel · API key issued</div></div></div>
     </div>
   </div>
 
@@ -604,13 +645,81 @@ tr:hover td{background:#F8FAFC}
     <div class="card" style="margin-bottom:13px">
       <div class="ch"><div class="ct">Active API keys</div><button class="btn btn-t btn-sm"><i class="ti ti-plus"></i>Generate key</button></div>
       <div>
-        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Zenith Bank Nigeria</div><div class="km">yk_live_znb_••••••••4a2f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">7,842 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
-        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">MTN Ghana</div><div class="km">yk_live_mtn_••••••••9c3d</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">5,219 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
-        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Equity Bank Kenya</div><div class="km">yk_live_ebk_••••••••7e1a</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">3,104 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
-        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">ZB Bank Zimbabwe</div><div class="km">yk_live_zbb_••••••••c21e</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">1,124 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
-        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Econet Wireless Zim</div><div class="km">yk_live_ecz_••••••••d88f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">874 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
-        <div class="kr" style="border:none"><div style="font-weight:600;font-size:12px;min-width:170px">Sanlam Kenya</div><div class="km">yk_test_slm_••••••••f38b</div><span class="bdg ba">Test mode</span><div style="font-size:11px;color:var(--tx3)">512 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">National Commercial Bank</div><div class="km">yk_live_ncb_••••••••4a2f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">7,842 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Zimbabwe Telecom Services</div><div class="km">yk_live_zts_••••••••9c3d</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">5,219 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Peoples Savings Bank</div><div class="km">yk_live_psb_••••••••7e1a</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">3,104 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">Zimbabwe Building Society</div><div class="km">yk_live_zbs_••••••••c21e</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">1,124 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr"><div style="font-weight:600;font-size:12px;min-width:170px">National Wireless Network Zim</div><div class="km">yk_live_nwn_••••••••d88f</div><span class="bdg bg">Active</span><div style="font-size:11px;color:var(--tx3)">874 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
+        <div class="kr" style="border:none"><div style="font-weight:600;font-size:12px;min-width:170px">Premier Life Insurance</div><div class="km">yk_test_pli_••••••••f38b</div><span class="bdg ba">Test mode</span><div style="font-size:11px;color:var(--tx3)">512 calls</div><button class="btn btn-sm"><i class="ti ti-refresh"></i>Rotate</button></div>
       </div>
+    </div>
+  </div>
+
+  <!-- DECISION RULES -->
+  <div class="sec" id="s-decision-rules">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--tx2);max-width:560px">Rules are evaluated in priority order. The first matching rule determines the outcome. All changes apply immediately to new KYC requests.</div>
+      <button class="btn btn-t" onclick="saveRules()"><i class="ti ti-device-floppy"></i>Save rules</button>
+    </div>
+    <div id="rules-saved" style="display:none;padding:8px 13px;background:var(--grnL);border:1px solid #BBF7D0;border-radius:8px;font-size:12px;color:#15803D;font-weight:500;margin-bottom:11px"><i class="ti ti-circle-check"></i> Decision rules saved and active.</div>
+
+    <div class="rule-card">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-shield-x" style="color:var(--red);font-size:15px"></i>Rule 1 — AML / PEP Confirmed Match<span class="rb-block">Auto Block</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 1</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Trigger condition</span><div class="rule-val"><select id="r1-cond"><option value="any" selected>AML or PEP — any confirmed match</option><option value="aml">AML confirmed match only</option><option value="pep">PEP confirmed match only</option></select></div></div>
+      <div class="rule-row"><span class="rule-lbl">Decision outcome</span><div class="rule-val otg" id="r1-otg"><button class="sel-x" onclick="setOtg('r1-otg',this,'x')">✕ Reject</button><button onclick="setOtg('r1-otg',this,'r')">⚠ Manual review</button></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Alert compliance officer</span><div class="rule-val"><button class="tog on" onclick="this.classList.toggle('on')" style="width:32px;height:18px;border-radius:99px;background:var(--teal);border:none;cursor:pointer;position:relative;display:inline-block"><span style="position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;right:3px"></span></button></div></div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-database-x" style="color:var(--red);font-size:15px"></i>Rule 2 — National DB Mismatch<span class="rb-block">Auto Block</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 2</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Trigger condition</span><div class="rule-val"><select id="r2-cond"><option value="any" selected>Name or DOB mismatch</option><option value="name">Name mismatch only</option><option value="none">No record found</option></select></div></div>
+      <div class="rule-row"><span class="rule-lbl">Retries allowed before blocking</span><div class="rule-val"><input type="number" id="r2-retry" value="1" min="0" max="3" style="width:70px"> <span style="font-size:11px;color:var(--tx3)">attempt(s)</span></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Decision outcome</span><div class="rule-val otg" id="r2-otg"><button class="sel-x" onclick="setOtg('r2-otg',this,'x')">✕ Reject</button><button onclick="setOtg('r2-otg',this,'r')">⚠ Manual review</button></div></div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-scan" style="color:var(--amb);font-size:15px"></i>Rule 3 — OCR Confidence Below Threshold<span class="rb-manual">Manual Review</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 3</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Minimum OCR confidence</span><div class="rule-val"><input type="range" id="r3-conf" min="50" max="99" value="85" oninput="document.getElementById('r3-cv').textContent=this.value+'%';syncRuleDisplay()"> <span class="rv-disp" id="r3-cv">85%</span></div></div>
+      <div class="rule-row"><span class="rule-lbl">Below threshold outcome</span><div class="rule-val otg" id="r3-otg"><button onclick="setOtg('r3-otg',this,'x')">✕ Reject</button><button class="sel-r" onclick="setOtg('r3-otg',this,'r')">⚠ Manual review</button></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Allow document re-upload</span><div class="rule-val"><button class="tog on" onclick="this.classList.toggle('on')" style="width:32px;height:18px;border-radius:99px;background:var(--teal);border:none;cursor:pointer;position:relative;display:inline-block"><span style="position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;right:3px"></span></button></div></div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-chart-bar" style="color:var(--amb);font-size:15px"></i>Rule 4 — Risk Score Threshold<span class="rb-manual">Manual Review</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 4</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Manual review if score above</span><div class="rule-val"><input type="range" id="r4-rev" min="10" max="80" value="40" oninput="document.getElementById('r4-rv').textContent=this.value;syncRuleDisplay()"> <span class="rv-disp" id="r4-rv">40</span> <span style="font-size:10px;color:var(--tx3)">/100</span></div></div>
+      <div class="rule-row"><span class="rule-lbl">Auto reject if score above</span><div class="rule-val"><input type="range" id="r4-rej" min="50" max="100" value="75" oninput="document.getElementById('r4-rjv').textContent=this.value;syncRuleDisplay()"> <span class="rv-disp" id="r4-rjv">75</span> <span style="font-size:10px;color:var(--tx3)">/100</span></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Applicant risk score (this session)</span><div class="rule-val" style="font-family:var(--m);font-size:12px;font-weight:700;color:var(--grn)">12 / 100 — Low ✓</div></div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-calendar-x" style="color:var(--amb);font-size:15px"></i>Rule 5 — Expired Document<span class="rb-block">Auto Block</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 5</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Outcome on expired document</span><div class="rule-val otg" id="r5-otg"><button class="sel-x" onclick="setOtg('r5-otg',this,'x')">✕ Reject</button><button onclick="setOtg('r5-otg',this,'r')">⚠ Manual review</button></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Grace period after expiry</span><div class="rule-val"><input type="number" id="r5-grace" value="0" min="0" max="90" style="width:70px"> <span style="font-size:11px;color:var(--tx3)">days</span></div></div>
+    </div>
+
+    <div class="rule-card" style="border-color:var(--teal);border-width:1.5px">
+      <div class="rule-header">
+        <div class="rule-title"><i class="ti ti-circle-check" style="color:var(--grn);font-size:15px"></i>Rule 6 — Default: All Checks Pass<span class="rb-auto">Auto Approve</span></div>
+        <span style="font-size:10px;color:var(--tx3);font-family:var(--m);font-weight:700">Priority 6</span>
+      </div>
+      <div class="rule-row"><span class="rule-lbl">Condition</span><div class="rule-val" style="color:var(--tx2)">No earlier rule matched — all checks passed</div></div>
+      <div class="rule-row"><span class="rule-lbl">Decision outcome</span><div class="rule-val"><span style="background:var(--grnL);color:#15803D;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;border:1.5px solid #86EFAC">✓ Approve</span></div></div>
+      <div class="rule-row" style="border:none"><span class="rule-lbl">Issue verified credential</span><div class="rule-val"><button class="tog on" onclick="this.classList.toggle('on')" style="width:32px;height:18px;border-radius:99px;background:var(--teal);border:none;cursor:pointer;position:relative;display:inline-block"><span style="position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;right:3px"></span></button></div></div>
     </div>
   </div>
 
@@ -620,16 +729,108 @@ tr:hover td{background:#F8FAFC}
 
 <script>
 // ── Navigation ──
-const titles={dashboard:'Dashboard',enterprises:'Enterprises','new-ent':'Create enterprise','kyc-list':'KYC requests','kyc-flow':'New KYC — guided flow',reports:'Reports',audit:'Audit logs',settings:'Settings','api-keys':'API keys'};
+const titles={dashboard:'Dashboard',enterprises:'Enterprises','new-ent':'Create enterprise','kyc-list':'KYC requests','kyc-flow':'New KYC — guided flow',reports:'Reports',audit:'Audit logs',settings:'Settings','decision-rules':'Decision rules','api-keys':'API keys'};
 function nav(id,btn){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
   document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
   document.getElementById('s-'+id).classList.add('on');
   if(btn)btn.classList.add('on');
   document.getElementById('ptitle').textContent=titles[id]||id;
+  if(id==='kyc-flow') syncRuleDisplay();
 }
 function pickM(a,b){document.getElementById(a).classList.add('sel');document.getElementById(b).classList.remove('sel');}
 function entOK(){document.getElementById('etst').classList.add('on');}
+
+// ── Decision Rules helpers ──
+function setOtg(groupId, btn, type){
+  const g=document.getElementById(groupId);if(!g)return;
+  g.querySelectorAll('button').forEach(b=>{b.classList.remove('sel-x','sel-r','sel-a');});
+  if(type==='x')btn.classList.add('sel-x');
+  else if(type==='r')btn.classList.add('sel-r');
+  else btn.classList.add('sel-a');
+}
+function saveRules(){
+  const el=document.getElementById('rules-saved');el.style.display='block';
+  setTimeout(()=>el.style.display='none',3000);
+}
+
+// ── Sync KYC sidebar rule display with configured thresholds ──
+function syncRuleDisplay(){
+  const ocr=document.getElementById('r3-conf')?.value||85;
+  const rev=document.getElementById('r4-rev')?.value||40;
+  const rej=document.getElementById('r4-rej')?.value||75;
+  const el1=document.getElementById('kyc-ocr-thresh');if(el1)el1.textContent=ocr+'%';
+  const el2=document.getElementById('kyc-risk-rev');if(el2)el2.textContent=rev;
+  const el3=document.getElementById('kyc-risk-rej');if(el3)el3.textContent=rej;
+}
+
+// ── Read active rules ──
+function getActiveRules(){
+  return{
+    ocrThreshold: parseInt(document.getElementById('r3-conf')?.value||85),
+    riskReview: parseInt(document.getElementById('r4-rev')?.value||40),
+    riskReject: parseInt(document.getElementById('r4-rej')?.value||75),
+    expiredGrace: parseInt(document.getElementById('r5-grace')?.value||0),
+  };
+}
+
+// ── Evaluate rules against check results and build fired-rules HTML ──
+function evaluateRules(checks){
+  // checks = {aml, ndb, ocr, risk, expired}
+  const r=getActiveRules();
+  const fired=[];
+  let decision='approve'; // default
+
+  // Rule 1 — AML/PEP
+  if(checks.aml==='hit'){
+    fired.push({rule:'Rule 1 — AML / PEP Match',detail:'Confirmed watchlist match detected. Auto-block triggered.',cls:'fail',ic:'ti-shield-x',icBg:'var(--redL)',icC:'var(--red)',outcome:'Reject'});
+    decision='reject';
+  } else {
+    fired.push({rule:'Rule 1 — AML / PEP Match',detail:'No matches across all 14 watchlists. Rule passed.',cls:'pass',ic:'ti-shield-check',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Pass'});
+  }
+
+  // Rule 2 — National DB
+  if(checks.ndb==='mismatch'){
+    fired.push({rule:'Rule 2 — National DB Mismatch',detail:'Name or DOB mismatch against Civil Registration DB. Auto-block triggered.',cls:'fail',ic:'ti-database-x',icBg:'var(--redL)',icC:'var(--red)',outcome:'Reject'});
+    if(decision==='approve') decision='reject';
+  } else {
+    fired.push({rule:'Rule 2 — National DB Mismatch',detail:'Identity confirmed against Civil Registration DB with 99.3% confidence.',cls:'pass',ic:'ti-database',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Pass'});
+  }
+
+  // Rule 3 — OCR
+  if(checks.ocr < r.ocrThreshold){
+    fired.push({rule:`Rule 3 — OCR Confidence Below Threshold (${r.ocrThreshold}%)`,detail:`OCR confidence ${checks.ocr}% is below the configured minimum of ${r.ocrThreshold}%. Flagged for manual review.`,cls:'warn',ic:'ti-scan',icBg:'var(--ambL)',icC:'var(--amb)',outcome:'Manual review'});
+    if(decision==='approve') decision='review';
+  } else {
+    fired.push({rule:`Rule 3 — OCR Confidence (min ${r.ocrThreshold}%)`,detail:`OCR confidence ${checks.ocr}% meets the configured minimum of ${r.ocrThreshold}%. Rule passed.`,cls:'pass',ic:'ti-scan',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Pass'});
+  }
+
+  // Rule 4 — Risk score
+  if(checks.risk >= r.riskReject){
+    fired.push({rule:`Rule 4 — Risk Score Auto-Reject (threshold ${r.riskReject})`,detail:`Risk score ${checks.risk}/100 exceeds auto-reject threshold of ${r.riskReject}/100.`,cls:'fail',ic:'ti-chart-bar',icBg:'var(--redL)',icC:'var(--red)',outcome:'Reject'});
+    if(decision==='approve') decision='reject';
+  } else if(checks.risk >= r.riskReview){
+    fired.push({rule:`Rule 4 — Risk Score Manual Review (threshold ${r.riskReview})`,detail:`Risk score ${checks.risk}/100 exceeds manual review threshold of ${r.riskReview}/100.`,cls:'warn',ic:'ti-chart-bar',icBg:'var(--ambL)',icC:'var(--amb)',outcome:'Manual review'});
+    if(decision==='approve') decision='review';
+  } else {
+    fired.push({rule:`Rule 4 — Risk Score (review>${r.riskReview}, reject>${r.riskReject})`,detail:`Risk score ${checks.risk}/100 is well within acceptable range. Rule passed.`,cls:'pass',ic:'ti-chart-bar',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Pass'});
+  }
+
+  // Rule 5 — Expiry
+  if(checks.expired){
+    fired.push({rule:'Rule 5 — Expired Document',detail:'Document expiry date has passed. Auto-block triggered.',cls:'fail',ic:'ti-calendar-x',icBg:'var(--redL)',icC:'var(--red)',outcome:'Reject'});
+    if(decision==='approve') decision='reject';
+  } else {
+    fired.push({rule:'Rule 5 — Expired Document',detail:'Document expiry date valid (expires 15 March 2029). Rule passed.',cls:'pass',ic:'ti-calendar-check',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Pass'});
+  }
+
+  // Rule 6 — Default
+  if(decision==='approve'){
+    fired.push({rule:'Rule 6 — Default: All Checks Pass',detail:'No blocking or review rules triggered. Auto-approve applied.',cls:'pass',ic:'ti-circle-check',icBg:'var(--grnL)',icC:'var(--grn)',outcome:'Approve'});
+  }
+
+  return {decision, fired};
+}
 
 // ── Dashboard bar chart ──
 const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vols=[418,574,491,638,712,344,261];
@@ -638,32 +839,32 @@ if(vc)days.forEach((d,i)=>{const h=Math.round((vols[i]/mx)*91);vc.innerHTML+=`<d
 
 // ── KYC full dataset ──
 const KYC=[
-  {ref:'KYC-01125',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Emeka Nwosu',type:'Account opening',ocr:'96.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
-  {ref:'KYC-01124',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Tafadzwa Moyo',type:'Account opening',ocr:'95.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
-  {ref:'KYC-01123',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Chiedza Mutasa',type:'SIM registration',ocr:'94.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
-  {ref:'KYC-01122',ent:'MTN Ghana',country:'Ghana',name:'Abena Owusu',type:'SIM registration',ocr:'93.7%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-19'},
-  {ref:'KYC-01121',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Tinashe Chirwa',type:'Loan onboarding',ocr:'97.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
-  {ref:'KYC-01120',ent:'Equity Bank Kenya',country:'Kenya',name:'Otieno Odhiambo',type:'Account opening',ocr:'92.0%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-18'},
-  {ref:'KYC-01119',ent:'LAPO Microfinance',country:'Nigeria',name:'Ngozi Adeleke',type:'Loan onboarding',ocr:'95.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
-  {ref:'KYC-01118',ent:'Ghana Police Service',country:'Ghana',name:'Kwabena Asante',type:'Biometric enrolment',ocr:'98.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
-  {ref:'KYC-01117',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Rudo Ncube',type:'KYC refresh',ocr:'94.6%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
-  {ref:'KYC-01116',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Chukwuemeka Obi',type:'Account opening',ocr:'91.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-17'},
-  {ref:'KYC-01115',ent:'MTN Ghana',country:'Ghana',name:'Efua Mensah',type:'SIM registration',ocr:'96.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
-  {ref:'KYC-01114',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Farai Dube',type:'SIM registration',ocr:'93.4%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-17'},
-  {ref:'KYC-01113',ent:'Equity Bank Kenya',country:'Kenya',name:'Achieng Atieno',type:'Loan onboarding',ocr:'97.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
-  {ref:'KYC-01112',ent:'LAPO Microfinance',country:'Nigeria',name:'Bola Adeyemi',type:'Loan onboarding',ocr:'95.0%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-16'},
-  {ref:'KYC-01111',ent:'ZB Bank Zimbabwe',country:'Zimbabwe',name:'Simbarashe Mhlanga',type:'Account opening',ocr:'96.7%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
-  {ref:'KYC-01110',ent:'Ghana Police Service',country:'Ghana',name:'Akua Boateng',type:'Biometric enrolment',ocr:'98.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
-  {ref:'KYC-01109',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Funmi Olatunji',type:'KYC refresh',ocr:'94.3%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
-  {ref:'KYC-01108',ent:'MTN Ghana',country:'Ghana',name:'Kojo Antwi',type:'SIM registration',ocr:'92.8%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-15'},
-  {ref:'KYC-01107',ent:'Econet Wireless Zimbabwe',country:'Zimbabwe',name:'Nyasha Zimuto',type:'SIM registration',ocr:'95.5%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
-  {ref:'KYC-01106',ent:'LAPO Microfinance',country:'Nigeria',name:'Yinka Balogun',type:'Loan onboarding',ocr:'93.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
-  {ref:'KYC-01105',ent:'Equity Bank Kenya',country:'Kenya',name:'Mumbi Wangari',type:'Account opening',ocr:'97.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
-  {ref:'KYC-01104',ent:'Zenith Bank Nigeria',country:'Nigeria',name:'Amara Okafor',type:'Account opening',ocr:'97.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
-  {ref:'KYC-01103',ent:'MTN Ghana',country:'Ghana',name:'Kofi Mensah Asante',type:'SIM registration',ocr:'94.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-13'},
-  {ref:'KYC-01102',ent:'LAPO Microfinance',country:'Nigeria',name:'Fatou Diallo',type:'Loan onboarding',ocr:'92.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-13'},
-  {ref:'KYC-01101',ent:'Equity Bank Kenya',country:'Kenya',name:'Wanjiru Kamau',type:'Account opening',ocr:'93.6%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-13'},
-  {ref:'KYC-01100',ent:'Ghana Police Service',country:'Ghana',name:'Kwame Asiedu Boateng',type:'Biometric enrolment',ocr:'98.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-12'},
+  {ref:'KYC-01125',ent:'National Commercial Bank',country:'Zimbabwe',name:'Tafadzwa Mutasa',type:'Account opening',ocr:'96.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01124',ent:'Zimbabwe Building Society',country:'Zimbabwe',name:'Tafadzwa Moyo',type:'Account opening',ocr:'95.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01123',ent:'National Wireless Network',country:'Zimbabwe',name:'Chiedza Mutasa',type:'SIM registration',ocr:'94.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-19'},
+  {ref:'KYC-01122',ent:'Zimbabwe Telecom Services',country:'Zimbabwe',name:'Chiedza Ncube',type:'SIM registration',ocr:'93.7%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-19'},
+  {ref:'KYC-01121',ent:'Zimbabwe Building Society',country:'Zimbabwe',name:'Tinashe Chirwa',type:'Loan onboarding',ocr:'97.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01120',ent:'Peoples Savings Bank',country:'Zimbabwe',name:'Farai Dube',type:'Account opening',ocr:'92.0%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-18'},
+  {ref:'KYC-01119',ent:'Community Microfinance Ltd',country:'Zimbabwe',name:'Rudo Zvobgo',type:'Loan onboarding',ocr:'95.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01118',ent:'Zimbabwe Republic Police',country:'Zimbabwe',name:'Simba Chigumba',type:'Biometric enrolment',ocr:'98.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-18'},
+  {ref:'KYC-01117',ent:'Zimbabwe Building Society',country:'Zimbabwe',name:'Rudo Ncube',type:'KYC refresh',ocr:'94.6%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
+  {ref:'KYC-01116',ent:'National Commercial Bank',country:'Zimbabwe',name:'Blessing Mpofu',type:'Account opening',ocr:'91.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-17'},
+  {ref:'KYC-01115',ent:'Zimbabwe Telecom Services',country:'Zimbabwe',name:'Tendai Moyo',type:'SIM registration',ocr:'96.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-17'},
+  {ref:'KYC-01114',ent:'National Wireless Network',country:'Zimbabwe',name:'Farai Dube',type:'SIM registration',ocr:'93.4%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-17'},
+  {ref:'KYC-01113',ent:'Peoples Savings Bank',country:'Zimbabwe',name:'Precious Sibanda',type:'Loan onboarding',ocr:'97.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
+  {ref:'KYC-01112',ent:'Community Microfinance Ltd',country:'Zimbabwe',name:'Memory Mazowe',type:'Loan onboarding',ocr:'95.0%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-16'},
+  {ref:'KYC-01111',ent:'Zimbabwe Building Society',country:'Zimbabwe',name:'Simbarashe Mhlanga',type:'Account opening',ocr:'96.7%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-16'},
+  {ref:'KYC-01110',ent:'Zimbabwe Republic Police',country:'Zimbabwe',name:'Nyasha Zimuto',type:'Biometric enrolment',ocr:'98.9%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
+  {ref:'KYC-01109',ent:'National Commercial Bank',country:'Zimbabwe',name:'Tariro Mapfumo',type:'KYC refresh',ocr:'94.3%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-15'},
+  {ref:'KYC-01108',ent:'Zimbabwe Telecom Services',country:'Zimbabwe',name:'Garikai Mutandi',type:'SIM registration',ocr:'92.8%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-15'},
+  {ref:'KYC-01107',ent:'National Wireless Network',country:'Zimbabwe',name:'Nyasha Zimuto',type:'SIM registration',ocr:'95.5%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01106',ent:'Community Microfinance Ltd',country:'Zimbabwe',name:'Tinashe Choto',type:'Loan onboarding',ocr:'93.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01105',ent:'Peoples Savings Bank',country:'Zimbabwe',name:'Shylet Chirwa',type:'Account opening',ocr:'97.2%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01104',ent:'National Commercial Bank',country:'Zimbabwe',name:'Tatenda Munyati',type:'Account opening',ocr:'97.1%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-14'},
+  {ref:'KYC-01103',ent:'Zimbabwe Telecom Services',country:'Zimbabwe',name:'Farai Ncube',type:'SIM registration',ocr:'94.8%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-13'},
+  {ref:'KYC-01102',ent:'Community Microfinance Ltd',country:'Zimbabwe',name:'Rudo Dube',type:'Loan onboarding',ocr:'92.3%',ndb:'Match',aml:'Review',status:'Pending',date:'2025-06-13'},
+  {ref:'KYC-01101',ent:'Peoples Savings Bank',country:'Zimbabwe',name:'Simbarashe Mhlanga',type:'Account opening',ocr:'93.6%',ndb:'Mismatch',aml:'Clear',status:'Failed',date:'2025-06-13'},
+  {ref:'KYC-01100',ent:'Zimbabwe Republic Police',country:'Zimbabwe',name:'Kudakwashe Banda',type:'Biometric enrolment',ocr:'98.4%',ndb:'Match',aml:'Clear',status:'Approved',date:'2025-06-12'},
 ];
 
 function stBadge(s){if(s==='Approved')return`<span class="bdg bg"><i class="ti ti-check"></i>Approved</span>`;if(s==='Pending')return`<span class="bdg ba"><i class="ti ti-clock"></i>Pending</span>`;return`<span class="bdg br"><i class="ti ti-x"></i>Failed</span>`;}
@@ -711,15 +912,15 @@ filterKyc();
 // ── Reports data per period ──
 const REPORT_DATA={
   '30d':{label:'Last 30 days (May 20 – Jun 19, 2025)',total:5614,time:'1.9s',rej:'4.2%',totalD:'+11%',timeD:'−0.2s',rejD:'+0.3%',
-    ents:[['Zenith Bank Nigeria',2301,2109,98,'91.7%'],['MTN Ghana',1512,1381,67,'91.3%'],['Equity Bank Kenya',988,882,58,'89.3%'],['LAPO Microfinance',601,541,34,'90.0%'],['ZB Bank Zimbabwe',421,388,18,'92.2%'],['Ghana Police Service',212,204,7,'96.2%']],
+    ents:[['National Commercial Bank',2301,2109,98,'91.7%'],['Zimbabwe Telecom Services',1512,1381,67,'91.3%'],['Peoples Savings Bank',988,882,58,'89.3%'],['Community Microfinance Ltd',601,541,34,'90.0%'],['Zimbabwe Building Society',421,388,18,'92.2%'],['Zimbabwe Republic Police',212,204,7,'96.2%']],
     bars:[[38,'#DC2626','National DB mismatch'],[25,'#D97706','AML watchlist hit'],[19,'#4F46E5','OCR low confidence'],[10,'#0D9488','Expired document'],[8,'#94A3B8','Liveness failed']],
     api:[['National ID Check API',5614,'318ms','95.8%','bg'],['Face Match & Liveness',4890,'493ms','98.1%','bg'],['AML / Blacklist API',5614,'202ms','99.6%','bg'],['PEP Screening API',5614,'217ms','99.5%','bg'],['OTP SMS API',4102,'641ms','96.9%','ba']]},
   'q':{label:'Last quarter (Jan 1 – Mar 31, 2025)',total:14820,time:'2.1s',rej:'4.8%',totalD:'+18%',timeD:'+0.1s',rejD:'+0.5%',
-    ents:[['Zenith Bank Nigeria',5800,5220,290,'90.0%'],['MTN Ghana',3900,3510,195,'90.0%'],['Equity Bank Kenya',2600,2288,156,'88.0%'],['LAPO Microfinance',1520,1368,76,'90.0%'],['ZB Bank Zimbabwe',780,717,39,'91.9%'],['Ghana Police Service',420,400,14,'95.2%']],
+    ents:[['National Commercial Bank',5800,5220,290,'90.0%'],['Zimbabwe Telecom Services',3900,3510,195,'90.0%'],['Peoples Savings Bank',2600,2288,156,'88.0%'],['Community Microfinance Ltd',1520,1368,76,'90.0%'],['Zimbabwe Building Society',780,717,39,'91.9%'],['Zimbabwe Republic Police',420,400,14,'95.2%']],
     bars:[[36,'#DC2626','National DB mismatch'],[27,'#D97706','AML watchlist hit'],[20,'#4F46E5','OCR low confidence'],[11,'#0D9488','Expired document'],[6,'#94A3B8','Liveness failed']],
     api:[['National ID Check API',14820,'334ms','95.1%','bg'],['Face Match & Liveness',12900,'511ms','97.8%','bg'],['AML / Blacklist API',14820,'208ms','99.4%','bg'],['PEP Screening API',14820,'221ms','99.3%','bg'],['OTP SMS API',10800,'672ms','96.4%','ba']]},
   'y':{label:'This year (Jan 1 – Jun 19, 2025)',total:31200,time:'2.0s',rej:'4.5%',totalD:'+24%',timeD:'−0.1s',rejD:'+0.2%',
-    ents:[['Zenith Bank Nigeria',12100,10890,605,'90.0%'],['MTN Ghana',8200,7380,410,'90.0%'],['Equity Bank Kenya',5400,4752,324,'88.0%'],['LAPO Microfinance',3200,2880,160,'90.0%'],['ZB Bank Zimbabwe',1800,1656,90,'92.0%'],['Ghana Police Service',900,859,27,'95.4%']],
+    ents:[['National Commercial Bank',12100,10890,605,'90.0%'],['Zimbabwe Telecom Services',8200,7380,410,'90.0%'],['Peoples Savings Bank',5400,4752,324,'88.0%'],['Community Microfinance Ltd',3200,2880,160,'90.0%'],['Zimbabwe Building Society',1800,1656,90,'92.0%'],['Zimbabwe Republic Police',900,859,27,'95.4%']],
     bars:[[37,'#DC2626','National DB mismatch'],[26,'#D97706','AML watchlist hit'],[20,'#4F46E5','OCR low confidence'],[10,'#0D9488','Expired document'],[7,'#94A3B8','Liveness failed']],
     api:[['National ID Check API',31200,'325ms','95.4%','bg'],['Face Match & Liveness',27100,'502ms','98.0%','bg'],['AML / Blacklist API',31200,'205ms','99.5%','bg'],['PEP Screening API',31200,'219ms','99.4%','bg'],['OTP SMS API',22800,'658ms','96.7%','ba']]},
   'custom':{label:'Custom range',total:0,time:'—',rej:'—',totalD:'',timeD:'',rejD:'',ents:[],bars:[],api:[]}
@@ -778,7 +979,8 @@ const _timing={ocr:0,ndb:0,aml:0,total:0};
 
 // ── Download KYC Report ──
 function downloadReport(){
-  const ent=document.querySelector('#kp2 select')?.value||'Zenith Bank Nigeria';
+  const ent=document.querySelector('#kp2 select')?.value||'National Commercial Bank';
+  const _appName=document.getElementById('inp-applicant')?.value?.trim()||document.getElementById('ov-name')?.textContent?.trim()||'Tendai Moyo';
   const type=document.querySelectorAll('#kp2 select')[1]?.value||'Account opening';
   const doctype=document.querySelectorAll('#kp2 select')[2]?.value||'National ID';
   const now=new Date();
@@ -847,10 +1049,10 @@ function downloadReport(){
 
   <div class="section-title">Applicant details</div>
   <table>
-    <tr><td>Full name</td><td>Amara Chisom Okafor</td></tr>
-    <tr><td>National ID number</td><td style="font-family:'Courier New',monospace">NGA-1988-74830921-6</td></tr>
+    <tr><td>Full name</td><td>${_appName}</td></tr>
+    <tr><td>National ID number</td><td style="font-family:'Courier New',monospace">ZW-1988-74830921-6</td></tr>
     <tr><td>Date of birth</td><td>22 April 1988</td></tr>
-    <tr><td>Nationality</td><td>Nigeria</td></tr>
+    <tr><td>Nationality</td><td>Zimbabwe</td></tr>
     <tr><td>Document type</td><td>${doctype}</td></tr>
     <tr><td>Document expiry</td><td>15 March 2029</td></tr>
     <tr><td>KYC type</td><td>${type}</td></tr>
@@ -928,7 +1130,8 @@ async function runOCR(){
   await _dl(260);
   document.getElementById('ocr-conf').style.display='block';
   let c=0;const ci=setInterval(()=>{c=Math.min(c+20,97);document.getElementById('conf-pct').textContent=c+'%';document.getElementById('conf-fill').style.width=c+'%';if(c>=97)clearInterval(ci);},8);
-  const flds=[['of-name','ov-name','Amara Chisom Okafor'],['of-id','ov-id','NGA-1988-74830921-6'],['of-dob','ov-dob','22 April 1988'],['of-nat','ov-nat','Nigeria'],['of-exp','ov-exp','15 March 2029']];
+  const _inputName=document.getElementById('inp-applicant')?.value?.trim()||'Tendai Moyo';
+  const flds=[['of-name','ov-name',_inputName],['of-id','ov-id','ZW-1988-74830921-6'],['of-dob','ov-dob','22 April 1988'],['of-nat','ov-nat','Zimbabwe'],['of-exp','ov-exp','15 March 2029']];
   for(const [fid,vid,val] of flds){
     await _dl(60);
     document.getElementById(fid).classList.add('show');
@@ -952,7 +1155,7 @@ async function runNDB(){
   setPipe('ndb','run');
   ['ndb-r1','ndb-r2','ndb-r3','ndb-r4'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.opacity='0';});
   document.getElementById('ndb-results').style.display='none';
-  await addLog('ndb-term','t-info','Connecting to NIMC registry — TLS 1.3…');
+  await addLog('ndb-term','t-info','Connecting to Civil Registration DB — TLS 1.3…');
   await addLog('ndb-term','t-ok','Record found — citizen status: ACTIVE',180);
   await addLog('ndb-term','t-ok','Name + DOB: EXACT match — 99.3%',360);
   await _dl(400);
@@ -999,22 +1202,33 @@ async function runAML(){
 
 async function runDecision(){
   setPipe('dec','run');
-  await addLog('dec-term','t-info','Decision Engine v4.1 — aggregating results…');
-  await addLog('dec-term','t-ok','OCR \u2713 · National DB \u2713 · AML/PEP \u2713 · OTP \u2713',200);
-  await addLog('dec-term','t-ok','DECISION: APPROVED — Stored · Webhook HTTP 200',420);
-  await _dl(480);
+  await addLog('dec-term','t-info','Decision Engine v4.1 — loading active rules…');
+  await addLog('dec-term','t-ok','6 rules loaded from configuration',200);
+  await addLog('dec-term','t-info','Evaluating rules against check results…',350);
+
+  // Evaluate configured rules
+  const checks={aml:'clear', ndb:'match', ocr:97.1, risk:12, expired:false};
+  const {decision, fired}=evaluateRules(checks);
+  await addLog('dec-term','t-ok',`DECISION: ${decision.toUpperCase()} — Rule 6 (default) applied`,550);
+  await _dl(620);
+
   const totalMs=_timing.ocr+_timing.ndb+_timing.aml;_timing.total=totalMs;
   document.getElementById('dec-time').textContent=(totalMs/1000).toFixed(2)+'s';
   setSLA('total',(totalMs/1000).toFixed(2)+'s');setPipe('dec','ok','Approved');
-  const items=[
-    {ic:'ti-scan',bg:'var(--tealL)',c:'var(--teal)',label:'OCR extraction',val:`<span class="bdg bt">${_timing.ocr}ms — 97.1% confidence</span>`},
-    {ic:'ti-database',bg:'var(--grnL)',c:'var(--grn)',label:'National Database',val:`<span class="bdg bg"><i class="ti ti-check"></i>Match — ${_timing.ndb}ms</span>`},
-    {ic:'ti-shield-check',bg:'var(--grnL)',c:'var(--grn)',label:'AML / Blacklist',val:`<span class="bdg bg"><i class="ti ti-check"></i>Clear — ${_timing.aml}ms</span>`},
-    {ic:'ti-user-star',bg:'var(--grnL)',c:'var(--grn)',label:'PEP screening',val:'<span class="bdg bg"><i class="ti ti-check"></i>Not a PEP</span>'},
-    {ic:'ti-trophy',bg:'var(--grnL)',c:'var(--grn)',label:'Overall decision',val:'<span class="bdg bg" style="font-size:11px;padding:4px 11px"><i class="ti ti-check"></i>Approved</span>'},
-  ];
-  document.getElementById('dec-summary').innerHTML=items.map((it,i)=>`<div class="dec-row" style="animation-delay:${i*80}ms"><div style="display:flex;align-items:center;gap:8px"><div style="width:24px;height:24px;border-radius:5px;background:${it.bg};display:flex;align-items:center;justify-content:center"><i class="ti ${it.ic}" style="color:${it.c};font-size:12px"></i></div><span style="font-size:12px;font-weight:500">${it.label}</span></div>${it.val}</div>`).join('');
-  await _dl(150);
+
+  // Build fired-rules breakdown
+  const rulesHtml=fired.map((f,i)=>`
+    <div class="fired-rule ${f.cls}" style="animation-delay:${i*80}ms">
+      <div class="fr-ic" style="background:${f.icBg}"><i class="ti ${f.ic}" style="color:${f.icC}"></i></div>
+      <div style="flex:1">
+        <div class="fr-name">${f.rule}</div>
+        <div class="fr-detail">${f.detail}</div>
+      </div>
+      <span class="bdg ${f.cls==='pass'?'bg':f.cls==='warn'?'ba':'br'}" style="flex-shrink:0">${f.outcome}</span>
+    </div>`).join('');
+
+  document.getElementById('dec-summary').innerHTML=rulesHtml;
+  await _dl(200);
   document.getElementById('dec-processing').style.display='none';
   document.getElementById('dec-result').style.display='block';
   document.getElementById('btnNext').style.display='none';
